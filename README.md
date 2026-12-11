@@ -1,18 +1,43 @@
-# Blue-Green Deployment on AWS — Windows Tutorial
+# Blue-Green Deployment on AWS
 
 A tiny FastAPI web app that deploys itself to AWS with **zero downtime** and
 **rolls back automatically** if the new version is broken.
 
 Everything is deliberately kept small so it can be explained live in a class.
 
+## 📚 Documentation
+
+**New to this project?** Start here: **[docs/README.md](docs/README.md)**
+
+- [00-project-overview.md](docs/00-project-overview.md) — Architecture and how it works
+- [01-prerequisites.md](docs/01-prerequisites.md) — Install required tools
+- [02-quick-start.md](docs/02-quick-start.md) — Deploy in 30 minutes
+- [03-github-setup.md](docs/03-github-setup.md) — Configure GitHub
+- [04-aws-setup.md](docs/04-aws-setup.md) — Configure AWS
+- [08-troubleshooting.md](docs/08-troubleshooting.md) — Fix common errors
+
+**Complete documentation:** [docs/README.md](docs/README.md) — Full table of contents, learning path, command reference.
+
+---
+
+## Quick Deploy
+
+```bash
+export AWS_PROFILE=bluegreen
+./deploy.sh --skip-tests
+```
+
+> **First time?** Follow [docs/02-quick-start.md](docs/02-quick-start.md) instead (30 minutes).
+
+---
+
 - **Production link:** http://bluegreen-alb-1202203345.us-east-2.elb.amazonaws.com
 - **Green test link:** http://bluegreen-alb-1202203345.us-east-2.elb.amazonaws.com:9000
 - **Metrics:** http://bluegreen-alb-1202203345.us-east-2.elb.amazonaws.com/metrics
-- **Production dashboard:** [CloudWatch → bluegreen-overview](https://us-east-2.console.aws.amazon.com/cloudwatch/home?region=us-east-2#dashboards:name=bluegreen-overview)
 - **Region:** us-east-2 (Ohio, USA)
 
-> The load balancer name changes every time you `terraform destroy` and rebuild.
-> Get the current one with `terraform output app_url`.
+> The load balancer name changes every time you deploy.
+> Get the current one with `terraform -chdir=terraform output app_url`.
 
 > Teaching the flow rather than the setup? Read **[FLOW.md](FLOW.md)** — it is the
 > end-to-end story with no commands in the way.
