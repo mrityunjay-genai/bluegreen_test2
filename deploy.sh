@@ -36,7 +36,7 @@ set -euo pipefail
 # Parse arguments
 AWS_PROFILE="bluegreen"
 REGION="us-east-2"
-GITHUB_REPO="mrityunjay-genai/bluegreen_test"
+GITHUB_REPO="mrityunjay-genai/bluegreen_test2"
 PROJECT_NAME="bluegreen"
 ALERT_EMAIL=""
 PREFLIGHT_ONLY=false
