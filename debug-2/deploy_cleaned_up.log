@@ -1,0 +1,37 @@
+
+  ...    ========================================
+  ...    Deployment Configuration
+  ...    ========================================
+  ...    GitHub Repo:  mrityunjay-genai/bluegreen_test2
+  ...    AWS Region:   us-east-2
+  ...    Project Name: bluegreen-test2
+  ...    Desired Count: 2
+  ...    App Color:    blue
+  ...    ========================================
+
+
+================================================================================
+  STEP 0  Checking your machine, your AWS login and your GitHub login
+================================================================================
+  [ok]   git found
+  [ok]   gh found
+  [ok]   docker found
+  [ok]   aws found
+  [ok]   terraform found
+  [ok]   python found
+  [ok]   Docker is running
+  [ok]   AWS account 386986622779  (arn:aws:iam::386986622779:user/bluegreen)
+  [ok]   Region us-east-2, profile 'bluegreen'
+  [ok]   GitHub CLI is logged in
+
+================================================================================
+  STEP 1  Running the tests locally (never deploy what you have not tested)
+================================================================================
+  [warn] Skipped because you passed --skip-tests
+
+================================================================================
+  STEP 1.5  Validating configuration
+================================================================================
+
+  [FAILED] Configuration validation failed. See errors above.
+

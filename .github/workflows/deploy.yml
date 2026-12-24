@@ -66,11 +66,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: "1.9"
-
       - name: Name this environment
         id: env
         run: |
@@ -89,15 +84,11 @@ jobs:
       - name: Load configuration from Terraform outputs
         id: terraform
         run: |
-          # Derive resource names from Terraform configuration values
-          # Since we don't have state access in GitHub Actions, derive from the git repo and config
-          GITHUB_REPO="${{ github.repository }}"
-          PROJECT_NAME="${{ vars.PROJECT_NAME }}"
-          if [[ -z "$PROJECT_NAME" ]]; then
-            PROJECT_NAME=$(echo "$GITHUB_REPO" | sed 's|.*/||' | tr '_' '-')
-          fi
-
           # Derive resource names using the same logic as Terraform
+          GITHUB_REPO="${{ github.repository }}"
+          PROJECT_NAME=$(echo "$GITHUB_REPO" | sed 's|.*/||' | tr '_' '-')
+
+          # Construct resource names
           ECR_REPOSITORY="$PROJECT_NAME"
           ECS_CLUSTER="$PROJECT_NAME-cluster"
           ECS_SERVICE="$PROJECT_NAME-service"
@@ -106,12 +97,12 @@ jobs:
           CODEDEPLOY_GROUP="$PROJECT_NAME-dg"
           APP_COLOR="blue"
 
-          # Query actual ALB name from AWS (it has a unique ID that we don't know)
+          # Query AWS for ALB name
           ALB_NAME=$(aws elbv2 describe-load-balancers --region "${{ env.AWS_REGION }}" \
             --query "LoadBalancers[?Tags[?Key=='Project' && Value=='$PROJECT_NAME']].LoadBalancerName" \
             --output text 2>/dev/null | head -1)
 
-          # Export as step outputs for use in subsequent steps
+          # Export as step outputs
           echo "ecr_repository=$ECR_REPOSITORY" >> "$GITHUB_OUTPUT"
           echo "ecs_cluster=$ECS_CLUSTER" >> "$GITHUB_OUTPUT"
           echo "ecs_service=$ECS_SERVICE" >> "$GITHUB_OUTPUT"
@@ -121,7 +112,7 @@ jobs:
           echo "alb_name=$ALB_NAME" >> "$GITHUB_OUTPUT"
           echo "app_color=$APP_COLOR" >> "$GITHUB_OUTPUT"
 
-      - name: Build the image and push it to ECR
+      - name: Build and push image to ECR
         id: image
         env:
           TAG: ${{ github.sha }}
@@ -133,10 +124,10 @@ jobs:
           # Build the image
           docker build -t "$REGISTRY/${{ steps.terraform.outputs.ecr_repository }}:$TAG" -t "$REGISTRY/${{ steps.terraform.outputs.ecr_repository }}:latest" .
 
-          # Log in to ECR right before push (to avoid token expiration)
+          # Refresh ECR login right before push
           aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$REGISTRY"
 
-          # Push the image
+          # Push immediately with fresh credentials
           docker push "$REGISTRY/${{ steps.terraform.outputs.ecr_repository }}:$TAG"
           docker push "$REGISTRY/${{ steps.terraform.outputs.ecr_repository }}:latest"
           echo "uri=$REGISTRY/${{ steps.terraform.outputs.ecr_repository }}:$TAG" >> "$GITHUB_OUTPUT"
