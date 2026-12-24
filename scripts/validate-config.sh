@@ -98,7 +98,11 @@ else
     # Extract owner/repo from SSH or HTTPS URL
     # SSH: git@github.com:owner/repo.git → owner/repo
     # HTTPS: https://github.com/owner/repo.git → owner/repo
-    GIT_REPO=$(echo "$GIT_REMOTE" | sed -E 's|.*[:/]([^/]+)/([^/]+?)(\.git)?$|\1/\2|')
+    # GIT_REPO=$(echo "$GIT_REMOTE" | sed -E 's|.*[:/]([^/]+)/([^/]+?)(\.git)?$|\1/\2|')
+    # GIT_REPO=$(echo "$GIT_REMOTE" | sed -E 's|.*[:/]([^/]+)/([^/]+)(\.git)?$|\1/\2|')
+    GIT_REPO=$(echo "$GIT_REMOTE" \
+    | sed -E 's#\.git$##' \
+    | sed -E 's#.*github[^:/]*[:/]##')
     
     if [[ "$GIT_REPO" == "$GITHUB_REPO" ]]; then
         pass "git remote matches terraform.tfvars: $GIT_REPO"
