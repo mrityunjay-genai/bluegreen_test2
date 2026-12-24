@@ -27,7 +27,7 @@ env:
   # >>> DEMO SWITCH <<<
   # Change this to "green", commit, push. The live page flips colour
   # in front of the class without a single second of downtime.
-  APP_COLOR: green #default blue
+  APP_COLOR: blue #default blue
 
 permissions:
   contents: read
