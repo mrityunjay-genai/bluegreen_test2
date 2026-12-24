@@ -5,7 +5,12 @@
 
 set -euo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Get repo root - handles both direct script execution and sourcing
+if [[ -n "${BASH_SOURCE[0]:-}" ]]; then
+    REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+else
+    REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+fi
 TF_DIR="$REPO_ROOT/terraform"
 WORKFLOW_FILE="$REPO_ROOT/.github/workflows/deploy.yml"
 
@@ -22,17 +27,17 @@ WARNINGS=0
 
 pass() {
     echo -e "${GREEN}✓${NC} $1"
-    ((PASSED++))
+    ((PASSED+=1))
 }
 
 fail() {
     echo -e "${RED}✗${NC} $1"
-    ((FAILED++))
+    ((FAILED+=1))
 }
 
 warn() {
     echo -e "${YELLOW}⚠${NC} $1"
-    ((WARNINGS++))
+    ((WARNINGS+=1))
 }
 
 echo ""
@@ -53,7 +58,7 @@ fi
 # Check 2: Extract github_repo from tfvars
 echo ""
 echo "Check 2: Extracting configuration from terraform.tfvars"
-GITHUB_REPO=$(grep "^github_repo = " "$TF_DIR/terraform.tfvars" | cut -d'"' -f2)
+GITHUB_REPO=$(grep "^github_repo = " "$TF_DIR/terraform.tfvars" 2>/dev/null | cut -d'"' -f2 || echo "")
 if [[ -z "$GITHUB_REPO" ]]; then
     fail "github_repo not found in terraform.tfvars"
     exit 1
@@ -127,26 +132,57 @@ else
     warn "Terraform validation failed (might need 'terraform init')"
 fi
 
-# Check 7: Workflow environment variables
+# Check 7: Validate deploy.sh does not source terraform.tfvars
 echo ""
-echo "Check 7: Checking GitHub Actions workflow variables"
-if [[ -f "$WORKFLOW_FILE" ]]; then
-    ECR_VAR=$(grep "ECR_REPOSITORY:" "$WORKFLOW_FILE" | head -1 | cut -d':' -f2 | xargs)
-    ECS_CLUSTER_VAR=$(grep "ECS_CLUSTER:" "$WORKFLOW_FILE" | head -1 | cut -d':' -f2 | xargs)
-    TASK_FAMILY_VAR=$(grep "TASK_FAMILY:" "$WORKFLOW_FILE" | head -1 | cut -d':' -f2 | xargs)
-    CODEDEPLOY_APP=$(grep "CODEDEPLOY_APP:" "$WORKFLOW_FILE" | head -1 | cut -d':' -f2 | xargs)
-    
-    # For now, just show what they are - Phase 3+ can make them dynamic
-    if [[ -n "$ECR_VAR" ]]; then
-        pass "GitHub Actions workflow found"
-        echo "    ECR_REPOSITORY=$ECR_VAR"
-        echo "    ECS_CLUSTER=$ECS_CLUSTER_VAR"
-        echo "    TASK_FAMILY=$TASK_FAMILY_VAR"
-        echo "    CODEDEPLOY_APP=$CODEDEPLOY_APP"
+echo "Check 7: Validating deploy.sh HCL handling"
+DEPLOY_SH="$REPO_ROOT/deploy.sh"
+if [[ -f "$DEPLOY_SH" ]]; then
+    if grep -q "source.*terraform\.tfvars\|eval.*terraform\.tfvars" "$DEPLOY_SH"; then
+        fail "deploy.sh incorrectly sources terraform.tfvars (HCL syntax, not Bash)"
+        echo "  terraform.tfvars must be parsed safely using grep/sed, never executed"
+        exit 1
+    else
+        pass "deploy.sh correctly avoids sourcing terraform.tfvars"
     fi
+else
+    fail "deploy.sh not found: $DEPLOY_SH"
+    exit 1
+fi
+
+# Check 8: Workflow uses Terraform outputs
+echo ""
+echo "Check 8: Verifying GitHub Actions workflow uses Terraform outputs"
+if [[ -f "$WORKFLOW_FILE" ]]; then
+    # Check that workflow loads configuration from Terraform
+    if grep -q "Load configuration from Terraform outputs" "$WORKFLOW_FILE"; then
+        pass "Workflow dynamically loads configuration from Terraform outputs"
+    else
+        fail "Workflow does not load Terraform outputs - hardcoded values found"
+        exit 1
+    fi
+
+    # Verify no hardcoded resource names (except CONTAINER_NAME and APP_COLOR which are constants)
+    if grep -q "ECR_REPOSITORY: bluegreen\|ECS_CLUSTER: bluegreen-cluster\|TASK_FAMILY: bluegreen-task\|CODEDEPLOY_APP: bluegreen-app" "$WORKFLOW_FILE"; then
+        fail "Workflow still contains hardcoded resource names"
+        echo "  Remove hardcoded env vars and use: \${{ steps.terraform.outputs.* }}"
+        exit 1
+    else
+        pass "Workflow correctly avoids hardcoded resource names"
+    fi
+
+    # Verify required Terraform outputs are referenced
+    for output in ecr_repository ecs_cluster ecs_service task_family codedeploy_app codedeploy_group alb_name; do
+        if grep -q "steps.terraform.outputs.$output" "$WORKFLOW_FILE"; then
+            pass "  - Terraform output '$output' referenced in workflow"
+        else
+            fail "  - Missing Terraform output reference: '$output'"
+            exit 1
+        fi
+    done
 else
     fail "GitHub Actions workflow not found: $WORKFLOW_FILE"
     ((FAILED++))
+    exit 1
 fi
 
 # Summary

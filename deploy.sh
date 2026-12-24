@@ -28,6 +28,7 @@
 #      ./deploy.sh --destroy                       delete everything from AWS
 #
 # To redeploy anytime:
+#       export AWS_PROFILE=bluegreen
 #     ./deploy.sh --skip-tests
 #     (Configuration is read from terraform/terraform.tfvars)
 ################################################################################
@@ -155,17 +156,28 @@ if [[ ! -f "$TF_DIR/terraform.tfvars" ]]; then
     die "terraform/terraform.tfvars not found. Run: ./deploy.sh --create-tfvars"
 fi
 
-# Source terraform.tfvars to load configuration
-# This is safe because:
-#   1. Terraform validates the syntax
-#   2. The template is controlled by us
-#   3. We only use simple variable assignments
-source "$TF_DIR/terraform.tfvars"
+# Safe HCL parser: extract variable values without executing the file
+# Handles both quoted strings and numeric values
+# E.g., github_repo = "alice/repo" → alice/repo
+# E.g., desired_count = 3 → 3
+parse_hcl_var() {
+    local var_name="$1"
+    local file="$2"
+    grep "^${var_name} = " "$file" 2>/dev/null | \
+        sed -E 's/^[^=]+= *"?([^"]*)"?.*/\1/' | \
+        head -1
+}
 
-# Extract values with validation
-GITHUB_REPO="${github_repo:-}"
-REGION="${aws_region:-us-east-2}"
-PROJECT_NAME="${project_name:-}"
+# Load configuration from terraform.tfvars using safe parsing
+GITHUB_REPO=$(parse_hcl_var "github_repo" "$TF_DIR/terraform.tfvars")
+REGION=$(parse_hcl_var "aws_region" "$TF_DIR/terraform.tfvars")
+PROJECT_NAME=$(parse_hcl_var "project_name" "$TF_DIR/terraform.tfvars")
+DESIRED_COUNT=$(parse_hcl_var "desired_count" "$TF_DIR/terraform.tfvars")
+
+# Apply defaults
+REGION="${REGION:-us-east-2}"
+DESIRED_COUNT="${DESIRED_COUNT:-2}"
+# project_name defaults are handled by Terraform locals
 
 # Validate github_repo is set and in correct format
 if [[ -z "$GITHUB_REPO" ]]; then
@@ -176,16 +188,19 @@ if ! [[ "$GITHUB_REPO" =~ ^[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+$ ]]; then
     die "github_repo invalid format: $GITHUB_REPO (expected: owner/repo)"
 fi
 
-# Validate region
-if [[ -z "$REGION" ]]; then
-    REGION="us-east-2"
-fi
-
 export AWS_REGION="$REGION"
 
-info "Configuration loaded from terraform/terraform.tfvars"
-info "  GitHub repo: $GITHUB_REPO"
-info "  AWS region: $REGION"
+# Display deployment configuration
+echo ""
+info "========================================"
+info "Deployment Configuration"
+info "========================================"
+info "GitHub Repo:  $GITHUB_REPO"
+info "AWS Region:   $REGION"
+info "Project Name: ${PROJECT_NAME:-(auto-derived from github_repo)}"
+info "Desired Count: $DESIRED_COUNT"
+info "========================================"
+echo ""
 
 # =============================================================================
 step 0 "Checking your machine, your AWS login and your GitHub login"
