@@ -187,3 +187,25 @@ latest: digest: sha256:4f35db1ebb7e6a14ca9da0ef63153af6594b110baffffedb97cf4627f
   STEP 6  Sending the code to GitHub (this is what starts CI/CD)
 ================================================================================
   ...    committing your local changes
+  [ok]   Committed
+  ...    detected SSH alias: genai
+  ...    SSH authentication verified with git@github-genai
+To github-genai:mrityunjay-genai/bluegreen_test2.git
+   2494206..1bc9b91  main -> main
+  [ok]   Pushed 1bc9b91 to origin/main
+
+================================================================================
+  STEP 7  Watching the GitHub Actions pipeline
+================================================================================
+  [ok]   Run 51647310653 started:  https://github.com/mrityunjay-genai/bluegreen_test2/actions/runs/51647310653
+  ...    stages: test -> build -> push to ECR -> CodeDeploy blue-green -> smoke test
+         00:20:47  queued
+         00:21:09  in_progress
+         00:21:30  queued
+         00:21:51  completed
+  [warn] The pipeline did not succeed (conclusion: 'failure').
+  [warn] If CodeDeploy rolled back, that is the safety net working - the OLD version is still live.
+  [warn] See the logs:  gh run view 51647310653 --repo mrityunjay-genai/bluegreen_test2 --log-failed
+
+  [FAILED] Pipeline failed
+

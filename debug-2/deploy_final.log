@@ -1,0 +1,190 @@
+
+  ...    ========================================
+  ...    Deployment Configuration
+  ...    ========================================
+  ...    GitHub Repo:  mrityunjay-genai/bluegreen_test2
+  ...    AWS Region:   us-east-2
+  ...    Project Name: bluegreen-test2
+  ...    Desired Count: 2
+  ...    App Color:    blue
+  ...    ========================================
+
+
+================================================================================
+  STEP 0  Checking your machine, your AWS login and your GitHub login
+================================================================================
+  [ok]   git found
+  [ok]   gh found
+  [ok]   docker found
+  [ok]   aws found
+  [ok]   terraform found
+  [ok]   python found
+  [ok]   Docker is running
+  [ok]   AWS account 386986622779  (arn:aws:iam::386986622779:user/bluegreen)
+  [ok]   Region us-east-2, profile 'bluegreen'
+  [ok]   GitHub CLI is logged in
+
+================================================================================
+  STEP 1  Running the tests locally (never deploy what you have not tested)
+================================================================================
+  [warn] Skipped because you passed --skip-tests
+
+================================================================================
+  STEP 1.5  Validating configuration
+================================================================================
+  [ok]   Configuration validated
+
+================================================================================
+  STEP 2  Creating the ECR registry (terraform, just this one resource)
+================================================================================
+  [ok]   ECR registry ready: 386986622779.dkr.ecr.us-east-2.amazonaws.com/bluegreen-test2
+
+================================================================================
+  STEP 3  Building the Docker image and pushing it to ECR
+================================================================================
+  ...    logging Docker in to ECR
+  ...    building (this takes a minute the first time)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 612B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 2.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 167B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#5 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 434B done
+#6 DONE 0.0s
+
+#7 [2/6] WORKDIR /app
+#7 CACHED
+
+#8 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [3/6] COPY requirements.txt .
+#9 CACHED
+
+#10 [5/6] COPY app ./app
+#10 CACHED
+
+#11 [6/6] RUN useradd --create-home appuser
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:67c197f93d1de9440ceae115ca6a2872faf1167be98d6c10d4a074562263abaa done
+#12 exporting config sha256:f8c51880e3530d89301011fbaef64eed7f012b4b1f00d9dad9164cd40bca29dc done
+#12 exporting attestation manifest sha256:bf3547f444b97d3ee54a2a4e53d02d2f8aeb867f3c5c4b3d4c578ede16b6316f 0.0s done
+#12 exporting manifest list sha256:89369362d914a1785410dd5e42bee172ef313b1aab832f23794570bb31ab6f73 0.0s done
+#12 naming to 386986622779.dkr.ecr.us-east-2.amazonaws.com/bluegreen-test2:latest done
+#12 unpacking to 386986622779.dkr.ecr.us-east-2.amazonaws.com/bluegreen-test2:latest done
+#12 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/default/default/gn0a0sn6ese7vbm2n9wlhvncj
+The push refers to repository [386986622779.dkr.ecr.us-east-2.amazonaws.com/bluegreen-test2]
+a60f705b6f2b: Waiting
+9c82f62885b4: Waiting
+95e67d9a68c4: Waiting
+44136fa355b3: Waiting
+44136fa355b3: Waiting
+a60f705b6f2b: Waiting
+9c82f62885b4: Waiting
+95e67d9a68c4: Waiting
+44136fa355b3: Waiting
+a60f705b6f2b: Waiting
+9c82f62885b4: Waiting
+95e67d9a68c4: Waiting
+a60f705b6f2b: Waiting
+9c82f62885b4: Waiting
+95e67d9a68c4: Waiting
+44136fa355b3: Waiting
+a60f705b6f2b: Waiting
+9c82f62885b4: Waiting
+95e67d9a68c4: Waiting
+44136fa355b3: Waiting
+44136fa355b3: Waiting
+a60f705b6f2b: Waiting
+9c82f62885b4: Waiting
+95e67d9a68c4: Waiting
+9c82f62885b4: Waiting
+95e67d9a68c4: Waiting
+44136fa355b3: Waiting
+a60f705b6f2b: Waiting
+9c82f62885b4: Waiting
+95e67d9a68c4: Waiting
+44136fa355b3: Waiting
+a60f705b6f2b: Waiting
+a60f705b6f2b: Waiting
+9c82f62885b4: Waiting
+95e67d9a68c4: Waiting
+44136fa355b3: Waiting
+7e491ac8ab84: Waiting
+3562c28038bc: Waiting
+a60f705b6f2b: Layer already exists
+9c82f62885b4: Waiting
+95e67d9a68c4: Layer already exists
+44136fa355b3: Waiting
+00bfd61f23e6: Waiting
+7b3afeab7581: Waiting
+9c82f62885b4: Waiting
+44136fa355b3: Already exists
+00bfd61f23e6: Waiting
+7e491ac8ab84: Waiting
+3562c28038bc: Waiting
+9c82f62885b4: Waiting
+00bfd61f23e6: Waiting
+7e491ac8ab84: Waiting
+3562c28038bc: Waiting
+7b3afeab7581: Waiting
+62c4900a920b: Waiting
+00bfd61f23e6: Layer already exists
+7e491ac8ab84: Layer already exists
+3562c28038bc: Layer already exists
+6e826bbf7b59: Waiting
+7b3afeab7581: Layer already exists
+9c82f62885b4: Waiting
+979272a8ec66: Waiting
+979272a8ec66: Waiting
+62c4900a920b: Waiting
+6e826bbf7b59: Waiting
+6e826bbf7b59: Waiting
+979272a8ec66: Waiting
+62c4900a920b: Waiting
+979272a8ec66: Layer already exists
+62c4900a920b: Layer already exists
+6e826bbf7b59: Layer already exists
+9c82f62885b4: Pushed
+latest: digest: sha256:89369362d914a1785410dd5e42bee172ef313b1aab832f23794570bb31ab6f73 size: 856
+  [ok]   Image pushed
+
+================================================================================
+  STEP 4  Creating all the AWS infrastructure (terraform)
+================================================================================
+  [ok]   Infrastructure ready
+  [ok]   App URL: http://bluegreen-test2-alb-420438552.us-east-2.elb.amazonaws.com
+
+================================================================================
+  STEP 5  Telling GitHub which AWS role the pipeline may assume
+================================================================================
+  [ok]   GitHub secret AWS_ROLE_ARN set successfully
+
+================================================================================
+  STEP 6  Sending the code to GitHub (this is what starts CI/CD)
+================================================================================
+  ...    committing your local changes

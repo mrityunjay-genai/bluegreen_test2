@@ -1,0 +1,33 @@
+Deploy to AWS	Load configuration from Terraform outputs	﻿2026-12-24T18:51:40.4891711Z ##[group]Run cd terraform
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4892185Z ^[[36;1mcd terraform^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4892498Z ^[[36;1mterraform init -backend=false^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4892858Z ^[[36;1m^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4893273Z ^[[36;1mECR_REPOSITORY=$(terraform output -raw ecr_repository_name 2>/dev/null || echo "")^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4893808Z ^[[36;1mECS_CLUSTER=$(terraform output -raw ecs_cluster_name 2>/dev/null || echo "")^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4894282Z ^[[36;1mECS_SERVICE=$(terraform output -raw ecs_service_name 2>/dev/null || echo "")^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4894977Z ^[[36;1mTASK_FAMILY=$(terraform output -raw task_family_name 2>/dev/null || echo "")^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4895452Z ^[[36;1mCODEDEPLOY_APP=$(terraform output -raw codedeploy_app_name 2>/dev/null || echo "")^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4895936Z ^[[36;1mCODEDEPLOY_GROUP=$(terraform output -raw codedeploy_group_name 2>/dev/null || echo "")^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4896381Z ^[[36;1mALB_NAME=$(terraform output -raw alb_name 2>/dev/null || echo "")^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4896838Z ^[[36;1mAPP_COLOR=$(terraform output -raw app_color 2>/dev/null || echo "blue")^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4897166Z ^[[36;1m^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4897442Z ^[[36;1m# Export as step outputs for use in subsequent steps^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4897797Z ^[[36;1mecho "ecr_repository=$ECR_REPOSITORY" >> "$GITHUB_OUTPUT"^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4898152Z ^[[36;1mecho "ecs_cluster=$ECS_CLUSTER" >> "$GITHUB_OUTPUT"^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4898608Z ^[[36;1mecho "ecs_service=$ECS_SERVICE" >> "$GITHUB_OUTPUT"^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4899012Z ^[[36;1mecho "task_family=$TASK_FAMILY" >> "$GITHUB_OUTPUT"^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4899371Z ^[[36;1mecho "codedeploy_app=$CODEDEPLOY_APP" >> "$GITHUB_OUTPUT"^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4899760Z ^[[36;1mecho "codedeploy_group=$CODEDEPLOY_GROUP" >> "$GITHUB_OUTPUT"^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4900114Z ^[[36;1mecho "alb_name=$ALB_NAME" >> "$GITHUB_OUTPUT"^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4900447Z ^[[36;1mecho "app_color=$APP_COLOR" >> "$GITHUB_OUTPUT"^[[0m
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4930551Z shell: /usr/bin/bash -e {0}
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4930899Z env:
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4931118Z   AWS_REGION: us-east-2
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4931355Z   CONTAINER_NAME: app
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4931586Z   AWS_DEFAULT_REGION: us-east-2
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4931988Z   AWS_ACCESS_KEY_ID: ***
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4932387Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4936528Z   AWS_SESSION_TOKEN: ***
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4936780Z ##[endgroup]
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4987217Z /home/runner/work/_temp/06f2215d-a452-45b8-a0d1-5f434138ba24.sh: line 2: terraform: command not found
+Deploy to AWS	Load configuration from Terraform outputs	2026-12-24T18:51:40.4999253Z ##[error]Process completed with exit code 127.
