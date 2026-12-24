@@ -426,6 +426,29 @@ resource "aws_iam_openid_connect_provider" "github" {
   tags = { Name = "${local.project_name_final}-github-oidc" }
 }
 
+# resource "aws_iam_role" "github_oidc" {
+#   name = "${local.project_name_final}-github-oidc-role"
+
+#   assume_role_policy = jsonencode({
+#     Version = "2012-10-17"
+#     Statement = [
+#       {
+#         Effect = "Allow"
+#         Principal = {
+#           Federated = aws_iam_openid_connect_provider.github.arn
+#         }
+#         Action = "sts:AssumeRoleWithWebIdentity"
+#         Condition = {
+#           StringLike = {
+#             "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:*"
+#           }
+#         }
+#       }
+#     ]
+#   })
+
+#   tags = { Name = "${local.project_name_final}-github-oidc-role" }
+# }
 resource "aws_iam_role" "github_oidc" {
   name = "${local.project_name_final}-github-oidc-role"
 
@@ -438,9 +461,14 @@ resource "aws_iam_role" "github_oidc" {
           Federated = aws_iam_openid_connect_provider.github.arn
         }
         Action = "sts:AssumeRoleWithWebIdentity"
+
         Condition = {
           StringLike = {
             "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:*"
+          }
+
+          StringEquals = {
+            "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           }
         }
       }
