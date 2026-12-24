@@ -1,0 +1,113 @@
+[0m[1mdata.aws_availability_zones.available: Reading...[0m[0m
+[0m[1maws_vpc.main: Refreshing state... [id=vpc-0a16ad6235a3cf21b][0m
+[0m[1maws_codedeploy_app.app: Refreshing state... [id=f072c63e-50d6-48da-a7c5-ae87442b9a3e:bluegreen-test2-app][0m
+[0m[1maws_cloudwatch_log_group.app: Refreshing state... [id=/ecs/bluegreen-test2][0m
+[0m[1maws_iam_role.ecs_execution: Refreshing state... [id=bluegreen-test2-ecs-execution-role][0m
+[0m[1maws_iam_role.codedeploy: Refreshing state... [id=bluegreen-test2-codedeploy-role][0m
+[0m[1maws_iam_openid_connect_provider.github: Refreshing state... [id=arn:aws:iam::386986622779:oidc-provider/token.actions.githubusercontent.com][0m
+[0m[1maws_ecs_cluster.main: Refreshing state... [id=arn:aws:ecs:us-east-2:386986622779:cluster/bluegreen-test2-cluster][0m
+[0m[1maws_ecr_repository.app: Refreshing state... [id=bluegreen-test2][0m
+[0m[1maws_sns_topic.alerts: Refreshing state... [id=arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts][0m
+[0m[1maws_iam_role.github_oidc: Refreshing state... [id=bluegreen-test2-github-oidc-role][0m
+[0m[1mdata.aws_availability_zones.available: Read complete after 1s [id=us-east-2][0m
+[0m[1maws_cloudwatch_log_metric_filter.errors: Refreshing state... [id=bluegreen-test2-error-lines][0m
+[0m[1maws_iam_role_policy_attachment.codedeploy: Refreshing state... [id=bluegreen-test2-codedeploy-role-20261224183711877100000002][0m
+[0m[1maws_iam_role_policy_attachment.ecs_execution: Refreshing state... [id=bluegreen-test2-ecs-execution-role-20261224183711781500000001][0m
+[0m[1maws_ecs_task_definition.app: Refreshing state... [id=bluegreen-test2-task][0m
+[0m[1maws_cloudwatch_metric_alarm.app_error_lines: Refreshing state... [id=bluegreen-test2-error-log-lines][0m
+[0m[1maws_iam_role_policy.github_oidc_policy: Refreshing state... [id=bluegreen-test2-github-oidc-role:bluegreen-test2-github-oidc-policy][0m
+[0m[1maws_internet_gateway.main: Refreshing state... [id=igw-0ccd6bc2bbfc32e60][0m
+[0m[1maws_subnet.public[0]: Refreshing state... [id=subnet-0ba7825aa74f2e34d][0m
+[0m[1maws_subnet.public[1]: Refreshing state... [id=subnet-0a007306d12e1f80e][0m
+[0m[1maws_security_group.alb: Refreshing state... [id=sg-0e6aa61f024660ccb][0m
+[0m[1maws_lb_target_group.green: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:386986622779:targetgroup/bluegreen-test2-green/f74d874581dc9067][0m
+[0m[1maws_lb_target_group.blue: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:386986622779:targetgroup/bluegreen-test2-blue/28c6d567babf26f1][0m
+[0m[1maws_route_table.public: Refreshing state... [id=rtb-00102de9d72d5520b][0m
+[0m[1maws_security_group.ecs: Refreshing state... [id=sg-0cc1faf7741aad535][0m
+[0m[1maws_lb.main: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:386986622779:loadbalancer/app/bluegreen-test2-alb/c971c9c790fd38af][0m
+[0m[1maws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0d131420215a0576e][0m
+[0m[1maws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0a13b83cbbd38da6c][0m
+[0m[1maws_cloudwatch_metric_alarm.no_healthy_targets: Refreshing state... [id=bluegreen-test2-no-healthy-targets][0m
+[0m[1maws_cloudwatch_metric_alarm.alb_5xx: Refreshing state... [id=bluegreen-test2-5xx-errors][0m
+[0m[1maws_cloudwatch_metric_alarm.alb_latency: Refreshing state... [id=bluegreen-test2-slow-responses][0m
+[0m[1maws_lb_listener.test: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:386986622779:listener/app/bluegreen-test2-alb/c971c9c790fd38af/aebd445d6ebd3534][0m
+[0m[1maws_lb_listener.prod: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:386986622779:listener/app/bluegreen-test2-alb/c971c9c790fd38af/db5e23115eceff25][0m
+[0m[1maws_ecs_service.app: Refreshing state... [id=arn:aws:ecs:us-east-2:386986622779:service/bluegreen-test2-cluster/bluegreen-test2-service][0m
+[0m[1maws_cloudwatch_dashboard.main: Refreshing state... [id=bluegreen-test2-overview][0m
+[0m[1maws_cloudwatch_metric_alarm.cpu_high: Refreshing state... [id=bluegreen-test2-cpu-high][0m
+[0m[1maws_codedeploy_deployment_group.app: Refreshing state... [id=d8f7565f-bf24-4e10-ac80-8a5ecd14f33b][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [33m~[0m update in-place[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_iam_role.github_oidc[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_iam_role" "github_oidc" {
+      [33m~[0m[0m assume_role_policy    = jsonencode(
+          [33m~[0m[0m {
+              [33m~[0m[0m Statement = [
+                  [33m~[0m[0m {
+                      [33m~[0m[0m Condition = {
+                          [33m~[0m[0m StringLike   = {
+                              [33m~[0m[0m "token.actions.githubusercontent.com:sub" = "repo:mrityunjay-genai/bluegreen_test2:*" [33m->[0m[0m [
+                                  [32m+[0m[0m "repo:mrityunjay-genai/bluegreen_test2:*",
+                                  [32m+[0m[0m "repo:mrityunjay-genai@*/bluegreen_test2@*:*",
+                                ]
+                            }
+                            [90m# (1 unchanged attribute hidden)[0m[0m
+                        }
+                        [90m# (3 unchanged attributes hidden)[0m[0m
+                    },
+                ]
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+        )
+        id                    = "bluegreen-test2-github-oidc-role"
+        name                  = "bluegreen-test2-github-oidc-role"
+        tags                  = {
+            "Name" = "bluegreen-test2-github-oidc-role"
+        }
+        [90m# (11 unchanged attributes hidden)[0m[0m
+
+        [90m# (1 unchanged block hidden)[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 1 to change, 0 to destroy.
+[0m[1maws_iam_role.github_oidc: Modifying... [id=bluegreen-test2-github-oidc-role][0m[0m
+[0m[1maws_iam_role.github_oidc: Modifications complete after 2s [id=bluegreen-test2-github-oidc-role][0m
+[0m[1m[32m
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0malb_name = "bluegreen-test2-alb"
+alerts_topic_arn = "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts"
+app_color = "blue"
+app_url = "http://bluegreen-test2-alb-420438552.us-east-2.elb.amazonaws.com"
+cloudwatch_dashboard_url = "https://us-east-2.console.aws.amazon.com/cloudwatch/home?region=us-east-2#dashboards:name=bluegreen-test2-overview"
+codedeploy_app_name = "bluegreen-test2-app"
+codedeploy_group_name = "bluegreen-test2-dg"
+configuration_summary = {
+  "alb_dns_name" = "bluegreen-test2-alb-420438552.us-east-2.elb.amazonaws.com"
+  "app_color" = "blue"
+  "aws_region" = "us-east-2"
+  "codedeploy_app_name" = "bluegreen-test2-app"
+  "ecr_repository_name" = "bluegreen-test2"
+  "ecs_cluster_name" = "bluegreen-test2-cluster"
+  "github_repo" = "mrityunjay-genai/bluegreen_test2"
+  "project_name" = "bluegreen-test2"
+  "task_family_name" = "bluegreen-test2-task"
+}
+ecr_repository_name = "bluegreen-test2"
+ecr_repository_url = "386986622779.dkr.ecr.us-east-2.amazonaws.com/bluegreen-test2"
+ecs_cluster_name = "bluegreen-test2-cluster"
+ecs_service_name = "bluegreen-test2-service"
+github_actions_role_arn = "arn:aws:iam::386986622779:role/bluegreen-test2-github-oidc-role"
+github_repo = "mrityunjay-genai/bluegreen_test2"
+log_group_name = "/ecs/bluegreen-test2"
+project_name = "bluegreen-test2"
+task_execution_role_arn = "arn:aws:iam::386986622779:role/bluegreen-test2-ecs-execution-role"
+task_family_name = "bluegreen-test2-task"
+test_url = "http://bluegreen-test2-alb-420438552.us-east-2.elb.amazonaws.com:9000"

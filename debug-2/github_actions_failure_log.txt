@@ -1,0 +1,23 @@
+Deploy to AWS	Log in to AWS	﻿2026-12-24T18:40:51.8789021Z ##[group]Run aws-actions/configure-aws-credentials@v4
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:51.8789725Z with:
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:51.8790596Z   role-to-assume: ***
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:51.8791107Z   aws-region: us-east-2
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:51.8791623Z   audience: sts.amazonaws.com
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:51.8792201Z   output-env-credentials: true
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:51.8792714Z env:
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:51.8793225Z   AWS_REGION: us-east-2
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:51.8793525Z   CONTAINER_NAME: app
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:51.8793793Z ##[endgroup]
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:52.2956865Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:52.5735911Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:52.6865928Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:52.9381733Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:53.1107489Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:53.2059552Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:53.8415581Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:55.6120635Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:40:56.1535668Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:41:04.0985706Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:41:15.7913657Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:41:15.7914790Z Assuming role with OIDC
+Deploy to AWS	Log in to AWS	2026-12-24T18:42:31.6792034Z ##[error]Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity
