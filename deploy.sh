@@ -21,38 +21,40 @@
 #  Re-running it is safe. Terraform only changes what drifted.
 #
 #  Other ways to run it:
+#      ./deploy.sh --create-tfvars                 create terraform.tfvars interactively
 #      ./deploy.sh --alert-email you@example.com   also email you when an alarm fires
 #      ./deploy.sh --preflight-only                just check my machine is ready
 #      ./deploy.sh --skip-tests                    skip the local pytest run
 #      ./deploy.sh --destroy                       delete everything from AWS
 #
 # To redeploy anytime:
-#     export AWS_PROFILE=bluegreen
 #     ./deploy.sh --skip-tests
+#     (Configuration is read from terraform/terraform.tfvars)
 ################################################################################
 
 set -euo pipefail
 
 # Parse arguments
+# Note: Configuration comes from terraform/terraform.tfvars, not from command-line defaults
 AWS_PROFILE="bluegreen"
-REGION="us-east-2"
-GITHUB_REPO="mrityunjay-genai/bluegreen_test2"
-PROJECT_NAME="bluegreen"
 ALERT_EMAIL=""
 PREFLIGHT_ONLY=false
 SKIP_TESTS=false
 DESTROY=false
+CREATE_TFVARS=false
 
 while [[ $# -gt 0 ]]; do
     case $1 in
         --aws-profile) AWS_PROFILE="$2"; shift 2 ;;
-        --region) REGION="$2"; shift 2 ;;
-        --github-repo) GITHUB_REPO="$2"; shift 2 ;;
-        --project-name) PROJECT_NAME="$2"; shift 2 ;;
         --alert-email) ALERT_EMAIL="$2"; shift 2 ;;
         --preflight-only) PREFLIGHT_ONLY=true; shift ;;
         --skip-tests) SKIP_TESTS=true; shift ;;
         --destroy) DESTROY=true; shift ;;
+        --create-tfvars) CREATE_TFVARS=true; shift ;;
+        # Legacy options (kept for backward compatibility, but ignored)
+        --region) shift 2 ;;
+        --github-repo) shift 2 ;;
+        --project-name) shift 2 ;;
         *) echo "Unknown option: $1"; exit 1 ;;
     esac
 done
@@ -61,7 +63,6 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TF_DIR="$REPO_ROOT/terraform"
 
 export AWS_PROFILE
-export AWS_REGION="$REGION"
 
 # ========================================= helpers ===========================
 step() {
@@ -86,6 +87,105 @@ die() {
 have() {
     command -v "$1" &> /dev/null
 }
+
+# =============================================================================
+# STEP 0a: Handle --create-tfvars flag (interactive setup)
+# =============================================================================
+if [[ "$CREATE_TFVARS" == true ]]; then
+    echo ""
+    echo "================================================================================"
+    echo "  Creating terraform/terraform.tfvars interactively"
+    echo "================================================================================"
+    echo ""
+
+    if [[ -f "$TF_DIR/terraform.tfvars" ]]; then
+        warn "terraform/terraform.tfvars already exists"
+        read -rp "  Overwrite it? [y/N]: " overwrite
+        if [[ "$overwrite" != "y" ]]; then
+            info "Skipping terraform.tfvars creation"
+            exit 0
+        fi
+    fi
+
+    echo "  Detecting your GitHub repository from git remote..."
+    REMOTE_URL=$(git config --get remote.origin.url 2>/dev/null || echo "")
+
+    if [[ -n "$REMOTE_URL" ]]; then
+        # Extract owner/repo from SSH or HTTPS URL
+        GITHUB_REPO_AUTO=$(echo "$REMOTE_URL" | sed -E 's|.*[:/]([^/]+)/([^/]+?)(\.git)?/?$|\1/\2|')
+        read -rp "  GitHub repo [${GITHUB_REPO_AUTO}]: " GITHUB_REPO_INPUT
+        GITHUB_REPO="${GITHUB_REPO_INPUT:-$GITHUB_REPO_AUTO}"
+    else
+        read -rp "  GitHub repo (format: owner/repo): " GITHUB_REPO
+        if [[ -z "$GITHUB_REPO" ]]; then
+            die "GitHub repo is required"
+        fi
+    fi
+
+    read -rp "  AWS region [us-east-2]: " REGION_INPUT
+    REGION="${REGION_INPUT:-us-east-2}"
+
+    # Create terraform.tfvars
+    echo ""
+    info "Creating terraform/terraform.tfvars..."
+    cat > "$TF_DIR/terraform.tfvars" << EOF
+# Configuration for Blue-Green Deployment
+# This is the ONLY file you should customize
+
+github_repo = "${GITHUB_REPO}"
+aws_region = "${REGION}"
+
+# Optional: Override these if needed
+# project_name = "myapp"
+# desired_count = 2
+# alert_email = "you@example.com"
+EOF
+
+    ok "Created terraform/terraform.tfvars"
+    echo ""
+    echo "  Next step: ./deploy.sh --skip-tests"
+    echo ""
+    exit 0
+fi
+
+# =============================================================================
+# STEP 0b: Load configuration from terraform/terraform.tfvars
+# =============================================================================
+if [[ ! -f "$TF_DIR/terraform.tfvars" ]]; then
+    die "terraform/terraform.tfvars not found. Run: ./deploy.sh --create-tfvars"
+fi
+
+# Source terraform.tfvars to load configuration
+# This is safe because:
+#   1. Terraform validates the syntax
+#   2. The template is controlled by us
+#   3. We only use simple variable assignments
+source "$TF_DIR/terraform.tfvars"
+
+# Extract values with validation
+GITHUB_REPO="${github_repo:-}"
+REGION="${aws_region:-us-east-2}"
+PROJECT_NAME="${project_name:-}"
+
+# Validate github_repo is set and in correct format
+if [[ -z "$GITHUB_REPO" ]]; then
+    die "github_repo not set in terraform/terraform.tfvars"
+fi
+
+if ! [[ "$GITHUB_REPO" =~ ^[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+$ ]]; then
+    die "github_repo invalid format: $GITHUB_REPO (expected: owner/repo)"
+fi
+
+# Validate region
+if [[ -z "$REGION" ]]; then
+    REGION="us-east-2"
+fi
+
+export AWS_REGION="$REGION"
+
+info "Configuration loaded from terraform/terraform.tfvars"
+info "  GitHub repo: $GITHUB_REPO"
+info "  AWS region: $REGION"
 
 # =============================================================================
 step 0 "Checking your machine, your AWS login and your GitHub login"
@@ -133,8 +233,12 @@ if ! gh auth status &> /dev/null; then
 fi
 ok "GitHub CLI is logged in"
 
+# PROJECT_NAME may be empty (auto-derived by Terraform), so derive it here for initial image naming
+# If not set, derive from github_repo (same logic as Terraform)
+PROJECT_NAME_FOR_IMAGE="${PROJECT_NAME:-$(echo "$GITHUB_REPO" | sed 's|/|-|g')}"
+
 REGISTRY="$ACCOUNT.dkr.ecr.$REGION.amazonaws.com"
-IMAGE="$REGISTRY/$PROJECT_NAME"
+IMAGE="$REGISTRY/$PROJECT_NAME_FOR_IMAGE"
 
 if [[ "$PREFLIGHT_ONLY" == true ]]; then
     echo ""
@@ -170,6 +274,14 @@ else
     popd > /dev/null
     ok "All tests passed"
 fi
+
+# =============================================================================
+step 1.5 "Validating configuration"
+# =============================================================================
+if ! "$REPO_ROOT/scripts/validate-config.sh" > /dev/null 2>&1; then
+    die "Configuration validation failed. See errors above."
+fi
+ok "Configuration validated"
 
 # =============================================================================
 step 2 "Creating the ECR registry (terraform, just this one resource)"

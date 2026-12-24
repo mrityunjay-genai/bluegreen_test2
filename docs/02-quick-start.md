@@ -2,52 +2,68 @@
 
 **Assumptions:** You've completed [01-prerequisites.md](01-prerequisites.md)
 
-## Step 1: Clone and Enter the Repository
+**New user?** Start with [05-setup-guide.md](05-setup-guide.md) instead (it explains what's happening at each step).
+
+---
+
+## The One Command
 
 ```bash
-git clone git@github-genai:your-username/bluegreen_test.git
-cd bluegreen_test
-
-# Or if you're using a personal account:
-git clone git@github-personal:your-username/bluegreen_test.git
-cd bluegreen_test
+export AWS_PROFILE=bluegreen
+./deploy.sh --skip-tests
 ```
 
-## Step 2: Verify Everything Works Locally
+That's it. Everything else happens automatically.
+
+**But first:** You need to configure one file: `terraform/terraform.tfvars`
+
+---
+
+## Step 1: Clone Repository
 
 ```bash
-# Run tests
-pytest -v
-
-# Build Docker image locally
-docker build -t bluegreen:test .
-
-# Start the app locally (optional, for testing)
-docker run -p 8000:8000 bluegreen:test
-# Visit http://localhost:8000/health
-
-# Stop it
-ctrl+c
+git clone https://github.com/your-username/bluegreen_deployment
+cd bluegreen_deployment
 ```
+
+## Step 2: Create Configuration
+
+You ONLY edit this file: `terraform/terraform.tfvars`
+
+**Option A: Interactive**
+```bash
+./deploy.sh --create-tfvars
+# Script auto-detects your GitHub repo and creates the file
+```
+
+**Option B: Manual**
+```bash
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+vim terraform/terraform.tfvars
+# Edit: github_repo = "your-username/bluegreen_deployment"
+```
+
+See [07-configuration.md](07-configuration.md) for all configuration options.
 
 ## Step 3: Deploy to AWS
 
 ```bash
-# Set the AWS profile
 export AWS_PROFILE=bluegreen
-
-# Run the deployment
 ./deploy.sh --skip-tests
-
-# Total time: ~12-15 minutes
-# This will:
-# - Create ECR registry
-# - Build and push Docker image
-# - Create all 36 AWS resources
-# - Deploy via GitHub Actions
-# - Verify with health checks
-# - Print all the links you need
 ```
+
+**What it does (automated):**
+- ✓ Creates ECR registry
+- ✓ Builds and pushes Docker image
+- ✓ Creates all AWS infrastructure
+- ✓ Sets up GitHub OIDC (no credentials stored)
+- ✓ Pushes your code
+- ✓ Deploys via GitHub Actions
+- ✓ Performs blue-green swap
+- ✓ Verifies with health checks
+- ✓ Prints all the links
+
+**Total time:** ~15 minutes first time, ~5 minutes after
 
 **Troubleshooting during deployment:**
 

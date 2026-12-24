@@ -15,13 +15,13 @@ resource "aws_vpc" "main" {
   enable_dns_support   = true
   enable_dns_hostnames = true
 
-  tags = { Name = "${var.project_name}-vpc" }
+  tags = { Name = "${local.project_name_final}-vpc" }
 }
 
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 
-  tags = { Name = "${var.project_name}-igw" }
+  tags = { Name = "${local.project_name_final}-igw" }
 }
 
 # Two subnets in two different Availability Zones - the ALB requires at least two.
@@ -33,7 +33,7 @@ resource "aws_subnet" "public" {
   availability_zone       = data.aws_availability_zones.available.names[count.index]
   map_public_ip_on_launch = true
 
-  tags = { Name = "${var.project_name}-public-${count.index + 1}" }
+  tags = { Name = "${local.project_name_final}-public-${count.index + 1}" }
 }
 
 # One route table: "anything not local goes out through the internet gateway".
@@ -45,7 +45,7 @@ resource "aws_route_table" "public" {
     gateway_id = aws_internet_gateway.main.id
   }
 
-  tags = { Name = "${var.project_name}-public-rt" }
+  tags = { Name = "${local.project_name_final}-public-rt" }
 }
 
 resource "aws_route_table_association" "public" {
@@ -60,7 +60,7 @@ resource "aws_route_table_association" "public" {
 #    only the load balancer may reach the containers.
 # -----------------------------------------------------------------------------
 resource "aws_security_group" "alb" {
-  name        = "${var.project_name}-alb-sg"
+  name        = "${local.project_name_final}-alb-sg"
   description = "Public traffic into the load balancer"
   vpc_id      = aws_vpc.main.id
 
@@ -87,11 +87,11 @@ resource "aws_security_group" "alb" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = { Name = "${var.project_name}-alb-sg" }
+  tags = { Name = "${local.project_name_final}-alb-sg" }
 }
 
 resource "aws_security_group" "ecs" {
-  name        = "${var.project_name}-ecs-sg"
+  name        = "${local.project_name_final}-ecs-sg"
   description = "Only the load balancer can talk to the containers"
   vpc_id      = aws_vpc.main.id
 
@@ -110,7 +110,7 @@ resource "aws_security_group" "ecs" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = { Name = "${var.project_name}-ecs-sg" }
+  tags = { Name = "${local.project_name_final}-ecs-sg" }
 }
 
 # -----------------------------------------------------------------------------
@@ -121,17 +121,17 @@ resource "aws_security_group" "ecs" {
 #    CodeDeploy swaps the two during every deployment.
 # -----------------------------------------------------------------------------
 resource "aws_lb" "main" {
-  name               = "${var.project_name}-alb"
+  name               = "${local.project_name_final}-alb"
   load_balancer_type = "application"
   internal           = false
   security_groups    = [aws_security_group.alb.id]
   subnets            = aws_subnet.public[*].id
 
-  tags = { Name = "${var.project_name}-alb" }
+  tags = { Name = "${local.project_name_final}-alb" }
 }
 
 resource "aws_lb_target_group" "blue" {
-  name        = "${var.project_name}-blue"
+  name        = "${local.project_name_final}-blue"
   port        = var.container_port
   protocol    = "HTTP"
   vpc_id      = aws_vpc.main.id
@@ -149,11 +149,11 @@ resource "aws_lb_target_group" "blue" {
 
   deregistration_delay = 10
 
-  tags = { Name = "${var.project_name}-blue" }
+  tags = { Name = "${local.project_name_final}-blue" }
 }
 
 resource "aws_lb_target_group" "green" {
-  name        = "${var.project_name}-green"
+  name        = "${local.project_name_final}-green"
   port        = var.container_port
   protocol    = "HTTP"
   vpc_id      = aws_vpc.main.id
@@ -170,7 +170,7 @@ resource "aws_lb_target_group" "green" {
 
   deregistration_delay = 10
 
-  tags = { Name = "${var.project_name}-green" }
+  tags = { Name = "${local.project_name_final}-green" }
 }
 
 # Production listener - this is the URL you give to real users.
@@ -216,7 +216,7 @@ resource "aws_lb_listener" "test" {
 # 4. ECR - the private Docker registry the pipeline pushes images to.
 # -----------------------------------------------------------------------------
 resource "aws_ecr_repository" "app" {
-  name                 = var.project_name
+  name                 = local.project_name_final
   image_tag_mutability = "MUTABLE"
   force_delete         = true # so "terraform destroy" works in class
 
@@ -229,7 +229,7 @@ resource "aws_ecr_repository" "app" {
 # 5. LOGS
 # -----------------------------------------------------------------------------
 resource "aws_cloudwatch_log_group" "app" {
-  name              = "/ecs/${var.project_name}"
+  name              = "/ecs/${local.project_name_final}"
   retention_in_days = 7
 }
 
@@ -239,7 +239,7 @@ resource "aws_cloudwatch_log_group" "app" {
 
 # 6a. ECS needs this to pull the image from ECR and write logs.
 resource "aws_iam_role" "ecs_execution" {
-  name = "${var.project_name}-ecs-execution-role"
+  name = "${local.project_name_final}-ecs-execution-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -258,7 +258,7 @@ resource "aws_iam_role_policy_attachment" "ecs_execution" {
 
 # 6b. CodeDeploy needs this to update the ECS service and move ALB traffic.
 resource "aws_iam_role" "codedeploy" {
-  name = "${var.project_name}-codedeploy-role"
+  name = "${local.project_name_final}-codedeploy-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -279,11 +279,11 @@ resource "aws_iam_role_policy_attachment" "codedeploy" {
 # 8. ECS - the cluster, the task definition (the recipe) and the service.
 # -----------------------------------------------------------------------------
 resource "aws_ecs_cluster" "main" {
-  name = "${var.project_name}-cluster"
+  name = "${local.project_name_final}-cluster"
 }
 
 resource "aws_ecs_task_definition" "app" {
-  family                   = "${var.project_name}-task"
+  family                   = "${local.project_name_final}-task"
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
   cpu                      = "256" # 0.25 vCPU
@@ -318,7 +318,7 @@ resource "aws_ecs_task_definition" "app" {
 }
 
 resource "aws_ecs_service" "app" {
-  name            = "${var.project_name}-service"
+  name            = "${local.project_name_final}-service"
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.app.arn
   desired_count   = var.desired_count
@@ -358,13 +358,13 @@ resource "aws_ecs_service" "app" {
 # 9. CODEDEPLOY - the thing that actually performs the blue-green swap.
 # -----------------------------------------------------------------------------
 resource "aws_codedeploy_app" "app" {
-  name             = "${var.project_name}-app"
+  name             = "${local.project_name_final}-app"
   compute_platform = "ECS"
 }
 
 resource "aws_codedeploy_deployment_group" "app" {
   app_name               = aws_codedeploy_app.app.name
-  deployment_group_name  = "${var.project_name}-dg"
+  deployment_group_name  = "${local.project_name_final}-dg"
   service_role_arn       = aws_iam_role.codedeploy.arn
   deployment_config_name = "CodeDeployDefault.ECSAllAtOnce"
 
@@ -423,11 +423,11 @@ resource "aws_iam_openid_connect_provider" "github" {
   client_id_list  = ["sts.amazonaws.com"]
   thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1"]
 
-  tags = { Name = "${var.project_name}-github-oidc" }
+  tags = { Name = "${local.project_name_final}-github-oidc" }
 }
 
 resource "aws_iam_role" "github_oidc" {
-  name = "${var.project_name}-github-oidc-role"
+  name = "${local.project_name_final}-github-oidc-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -440,18 +440,18 @@ resource "aws_iam_role" "github_oidc" {
         Action = "sts:AssumeRoleWithWebIdentity"
         Condition = {
           StringLike = {
-            "token.actions.githubusercontent.com:sub" = "repo:mrityunjay-genai/*:*"
+            "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:*"
           }
         }
       }
     ]
   })
 
-  tags = { Name = "${var.project_name}-github-oidc-role" }
+  tags = { Name = "${local.project_name_final}-github-oidc-role" }
 }
 
 resource "aws_iam_role_policy" "github_oidc_policy" {
-  name = "${var.project_name}-github-oidc-policy"
+  name = "${local.project_name_final}-github-oidc-policy"
   role = aws_iam_role.github_oidc.id
 
   policy = jsonencode({

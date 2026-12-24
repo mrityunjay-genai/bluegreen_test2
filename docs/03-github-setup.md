@@ -23,17 +23,21 @@ git push -u origin main
 
 ## GitHub Secrets Setup
 
-The deployment script automatically sets these for you:
+**No manual setup needed!** The deployment script automatically handles this:
 
-- `AWS_ACCESS_KEY_ID` - AWS credentials (used by GitHub Actions)
-- `AWS_SECRET_ACCESS_KEY` - AWS credentials (used by GitHub Actions)
-- `AWS_ROLE_ARN` - IAM role for CodeDeploy (optional for OIDC)
+1. `./deploy.sh` runs `terraform apply`
+2. Terraform creates an IAM role
+3. `deploy.sh` sets `AWS_ROLE_ARN` secret automatically:
+   ```bash
+   gh secret set AWS_ROLE_ARN --body "arn:aws:iam::..."
+   ```
 
-**To set manually (if needed):**
-```bash
-gh secret set AWS_ACCESS_KEY_ID --body "your-key-id" --repo your-org/bluegreen_test
-gh secret set AWS_SECRET_ACCESS_KEY --body "your-secret" --repo your-org/bluegreen_test
-```
+**No AWS credentials are stored in GitHub:**
+- ✅ No AWS_ACCESS_KEY_ID
+- ✅ No AWS_SECRET_ACCESS_KEY
+- ✅ Only an IAM role ARN (which is temporary)
+
+**Why?** See [06-oidc-explained.md](06-oidc-explained.md) for security details.
 
 ## GitHub Actions Workflow
 
@@ -71,32 +75,25 @@ The deploy script detects the SSH alias automatically:
 - Validates authentication before pushing
 - Provides specific troubleshooting if auth fails
 
-## Workflow Customization
+## Customization
 
-**Change AWS region:**
-Edit `.github/workflows/deploy.yml` line 17:
-```yaml
-env:
-  AWS_REGION: us-east-2  # Change to your region
+**Do NOT edit `.github/workflows/deploy.yml` for configuration!**
+
+All customization happens in ONE place: `terraform/terraform.tfvars`
+
+```hcl
+github_repo = "your-username/your-repo"
+aws_region = "us-east-2"      # Change AWS region here
+project_name = "my-app"       # Changes resource names
+alert_email = "you@example.com"  # Receives alarms
 ```
 
-**Change ECR repository name:**
-Edit line 18:
-```yaml
-  ECR_REPOSITORY: bluegreen  # Change to your repo name
-```
-
-**Change ECS cluster/service names:**
-Edit lines 19-20:
-```yaml
-  ECS_CLUSTER: bluegreen-cluster
-  ECS_SERVICE: bluegreen-service
-```
+See [07-configuration.md](07-configuration.md) for all options.
 
 **Demo: Switch blue↔green colors:**
-Edit line 30:
+Still done by editing `.github/workflows/deploy.yml` line 30:
 ```yaml
-  APP_COLOR: blue  # Change to "green" to trigger a demo deployment
+APP_COLOR: blue  # Change to "green" to trigger a demo deployment
 ```
 
 Commit, push, and watch the deployment happen with zero downtime!

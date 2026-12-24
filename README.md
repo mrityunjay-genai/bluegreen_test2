@@ -7,27 +7,44 @@ Everything is deliberately kept small so it can be explained live in a class.
 
 ## 📚 Documentation
 
-**New to this project?** Start here: **[docs/README.md](docs/README.md)**
+**New user?** Start here: **[docs/05-setup-guide.md](docs/05-setup-guide.md)** (20 minutes)
 
-- [00-project-overview.md](docs/00-project-overview.md) — Architecture and how it works
-- [01-prerequisites.md](docs/01-prerequisites.md) — Install required tools
-- [02-quick-start.md](docs/02-quick-start.md) — Deploy in 30 minutes
-- [03-github-setup.md](docs/03-github-setup.md) — Configure GitHub
-- [04-aws-setup.md](docs/04-aws-setup.md) — Configure AWS
-- [08-troubleshooting.md](docs/08-troubleshooting.md) — Fix common errors
+**Everything explained:**
+- **[docs/05-setup-guide.md](docs/05-setup-guide.md)** — Complete step-by-step setup
+- **[docs/07-configuration.md](docs/07-configuration.md)** — The ONE file you customize
+- **[docs/06-oidc-explained.md](docs/06-oidc-explained.md)** — Why no AWS keys are stored
+- [docs/00-project-overview.md](docs/00-project-overview.md) — Architecture overview
+- [docs/01-prerequisites.md](docs/01-prerequisites.md) — Tools you need
+- [docs/02-quick-start.md](docs/02-quick-start.md) — Quick reference
+- [docs/08-troubleshooting.md](docs/08-troubleshooting.md) — Fix problems
 
-**Complete documentation:** [docs/README.md](docs/README.md) — Full table of contents, learning path, command reference.
+**Teaching material:**
+- [FLOW.md](FLOW.md) — End-to-end deployment flow (great for explaining in class)
+- [MONITORING.md](MONITORING.md) — Observability lesson
 
 ---
 
-## Quick Deploy
+## Deploy in 2 Minutes
 
+**One-time setup (5 minutes):**
+```bash
+# 1. Configure AWS profile
+aws configure --profile bluegreen
+
+# 2. Log in to GitHub
+gh auth login
+
+# 3. Create configuration file
+./deploy.sh --create-tfvars
+```
+
+**Then deploy (automatically):**
 ```bash
 export AWS_PROFILE=bluegreen
 ./deploy.sh --skip-tests
 ```
 
-> **First time?** Follow [docs/02-quick-start.md](docs/02-quick-start.md) instead (30 minutes).
+**That's it.** No other configuration needed. The only file you edit is `terraform/terraform.tfvars`.
 
 ---
 

@@ -1,207 +1,119 @@
-# AWS Account Setup
+# AWS Setup
 
 ## Prerequisites
 
-- An AWS account with billing enabled
-- An IAM user with programmatic access
-- Access Key ID and Secret Access Key for that user
+- AWS account (free tier OK)
+- AWS CLI v2 installed (`aws --version`)
+- An access key created in AWS IAM
 
-## IAM User Permissions
+## AWS Profile Configuration
 
-Your IAM user needs these permissions:
+Create a named profile for this project:
 
+```bash
+aws configure --profile bluegreen
+```
+
+You'll be prompted for:
+- **AWS Access Key ID** → Get from AWS Console (IAM > Users > Security Credentials)
+- **AWS Secret Access Key** → Get from AWS Console (save it somewhere safe)
+- **Region** → us-east-2 (or your preferred region)
+- **Output format** → json
+
+Verify it works:
+
+```bash
+aws sts get-caller-identity --profile bluegreen
+```
+
+Expected output:
 ```json
 {
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "ec2:*",
-        "ecr:*",
-        "ecs:*",
-        "elasticloadbalancing:*",
-        "autoscaling:*",
-        "codedeploy:*",
-        "cloudwatch:*",
-        "logs:*",
-        "iam:*",
-        "sns:*",
-        "sns:*"
-      ],
-      "Resource": "*"
-    }
-  ]
+    "UserId": "AIDAI...",
+    "Account": "123456789012",
+    "Arn": "arn:aws:iam::123456789012:user/your-username"
 }
 ```
 
-For production, use more restrictive policies. This is for learning/testing.
+## IAM Permissions
 
-## Configure AWS CLI
+Your AWS user needs these permissions:
 
-```bash
-# Create/update profile named "bluegreen"
-aws configure --profile bluegreen
+- EC2 (for VPC, subnets, security groups)
+- ECS (for Fargate tasks)
+- ECR (for container registry)
+- IAM (for roles and policies)
+- CloudWatch (for logs and alarms)
+- Elastic Load Balancer (for ALB)
+- CodeDeploy (for blue-green deployment)
 
-# When prompted:
-# AWS Access Key ID: [your-access-key-id]
-# AWS Secret Access Key: [your-secret-access-key]
-# Default region name: us-east-2
-# Default output format: json
-```
+**Easy way:** Use an IAM policy with `AdministratorAccess` or see [04-detailed-iam-setup.md](04-detailed-iam-setup.md) for minimal permissions.
 
-**Verify it works:**
-```bash
-aws sts get-caller-identity --profile bluegreen
-# Shows your AWS account ID and ARN
-```
+## Terraform Creates Everything
 
-## AWS Resources Created
+**You don't need to manually create any AWS resources.**
 
-The deploy script creates these resources:
+When you run `./deploy.sh`:
 
-| Resource | Quantity | Purpose |
-|----------|----------|---------|
-| VPC | 1 | Network isolation |
-| Subnets | 2 | Availability zones |
-| Internet Gateway | 1 | Public internet access |
-| Route Tables | 2 | Network routing |
-| Security Groups | 2 | Firewall rules |
-| ECR Repository | 1 | Docker image storage |
-| ECS Cluster | 1 | Container orchestration |
-| ECS Service | 1 | Service definition |
-| ECS Task Definition | 1 | Task specification |
-| Application Load Balancer | 1 | Traffic distribution |
-| Target Groups | 2 | Blue & Green environments |
-| Listeners | 2 | ALB routes |
-| CodeDeploy App | 1 | Blue-green orchestration |
-| CodeDeploy Group | 1 | Deployment configuration |
-| IAM Roles | 3 | ECS exec, CodeDeploy, GitHub |
-| IAM Policies | 3 | Permission grants |
-| CloudWatch Log Group | 1 | Application logs |
-| CloudWatch Alarms | 5 | Monitoring & alerting |
-| SNS Topic | 1 | Alarm notifications |
-| GitHub OIDC Provider | 1 | Keyless authentication |
-| **Total** | **36** | |
+1. Terraform creates a VPC with public subnets
+2. Terraform creates security groups
+3. Terraform creates the ECR registry
+4. Terraform creates the ECS cluster and service
+5. Terraform creates the Application Load Balancer
+6. Terraform creates the IAM roles (including OIDC role)
+7. Terraform creates CloudWatch logs and alarms
+8. Terraform creates CodeDeploy configuration
 
-## Understanding the Architecture
-
-### ECS Fargate
-
-Runs Docker containers without managing servers.
-
-```
-ECS Cluster (bluegreen-cluster)
-├── ECS Service (bluegreen-service)
-│   ├── Blue Environment (Task 1)
-│   │   └── Container: app:latest on port 8000
-│   └── Green Environment (Task 2)
-│       └── Container: app:latest on port 8001
-└── Task Definition (bluegreen-task)
-    └── Container spec, CPU/memory, logs, etc.
-```
-
-### Application Load Balancer
-
-Routes traffic to the two environments:
-
-```
-Production Traffic (port 80)
-├── Health Check: /health every 5s
-└── Routes to → Active environment (Blue or Green)
-
-Test Traffic (port 9000)
-├── Health Check: /health every 5s
-└── Routes to → Standby environment (Green or Blue)
-```
-
-### CodeDeploy
-
-Orchestrates the blue-green swap:
-
-1. Launches new version on Green
-2. Waits for health checks to pass
-3. Shifts production traffic to Green
-4. Blue becomes the new standby
-5. If health checks fail, automatically rolls back
-
-### CloudWatch
-
-Monitors everything:
-
-- **Logs:** `/ecs/bluegreen` (all container logs)
-- **Alarms:**
-  - CPU usage > 80%
-  - Latency > 1000ms
-  - 5xx errors > 5%
-  - No healthy targets in ALB
-  - Application error lines > 10/min
-
-## Cost Estimation
-
-**Monthly cost (approximate):**
-- ECS Fargate: $14-18
-- Application Load Balancer: $16-18
-- Data transfer: minimal
-- **Total: $32-41/month**
-
-**When stopped (after `./deploy.sh --destroy`):**
-- Cost: $0
+**All automatic.** You just need the AWS profile configured.
 
 ## AWS Region
 
-This project is configured for **us-east-2 (Ohio)**.
+The region is configured in `terraform/terraform.tfvars`:
 
-To change regions:
-
-1. Edit `terraform/terraform.tfvars`:
-   ```hcl
-   aws_region = "us-east-2"  # Change to your region
-   ```
-
-2. Update `.github/workflows/deploy.yml` line 17:
-   ```yaml
-   AWS_REGION: us-east-2  # Change to your region
-   ```
-
-3. Update AWS CLI profile:
-   ```bash
-   aws configure --profile bluegreen
-   # Set region to your chosen region
-   ```
-
-## Verifying AWS Setup
-
-```bash
-# Check AWS credentials work
-aws sts get-caller-identity --profile bluegreen
-
-# Check you can create ECR repos
-aws ecr describe-repositories --region us-east-2 --profile bluegreen
-
-# Check you can create IAM roles
-aws iam list-roles --profile bluegreen | head -20
-
-# Check CloudWatch access
-aws logs describe-log-groups --region us-east-2 --profile bluegreen
+```hcl
+aws_region = "us-east-2"  # Change this to deploy to a different region
 ```
 
-## Troubleshooting AWS Setup
+**Note:** AWS resources created in one region stay there. To move regions:
 
-**"UnauthorizedOperation" errors:**
-- Check IAM user has the required permissions
-- Verify AWS profile is configured correctly
-- Run `aws sts get-caller-identity --profile bluegreen`
+1. Edit `terraform/terraform.tfvars`
+2. Run `./deploy.sh --destroy` (deletes old region's resources)
+3. Run `./deploy.sh --skip-tests` (creates in new region)
 
-**"NoCredentialsError":**
-- Run `aws configure --profile bluegreen`
-- Verify your Access Key ID and Secret are correct
+## AWS Costs
 
-**"InvalidParameterException" for region:**
-- Verify region is valid (us-east-2, us-west-1, eu-west-1, etc.)
-- Check both deploy.sh and terraform are using same region
+**What you're paying for:**
+
+- Application Load Balancer: ~$16/month
+- ECS Fargate: ~$10-20/month (depends on task size)
+- NAT Gateway (if used): ~$32/month
+
+**What you're NOT paying for:**
+
+- EC2 instances (using Fargate instead)
+- RDS database (using public route, no NAT)
+
+**To stop charges:**
+
+```bash
+./deploy.sh --destroy
+```
+
+This deletes all AWS resources. No more charges.
+
+## Security Best Practices
+
+✅ Use an IAM user (not root account)  
+✅ Create and rotate access keys every 90 days  
+✅ Use `--profile` to isolate projects  
+✅ Never commit AWS credentials to Git (they're in `~/.aws/credentials`, not committed)  
+
+**No AWS credentials in GitHub:**
+- deploy.sh uses your `~/.aws/credentials` file
+- GitHub Actions uses OIDC (see [06-oidc-explained.md](06-oidc-explained.md))
 
 ## Next Steps
 
-- Run [02-quick-start.md](02-quick-start.md) to deploy
-- Or read [05-terraform-customization.md](05-terraform-customization.md) for customization
+1. Configure your AWS profile (`aws configure --profile bluegreen`)
+2. Verify it works (`aws sts get-caller-identity --profile bluegreen`)
+3. Go to [02-quick-start.md](02-quick-start.md) to deploy

@@ -8,25 +8,44 @@ output "test_url" {
   value       = "http://${aws_lb.main.dns_name}:9000"
 }
 
+output "ecr_repository_name" {
+  description = "ECR repository name (for GitHub Actions workflow)"
+  value       = aws_ecr_repository.app.name
+}
+
 output "ecr_repository_url" {
   description = "Docker images are pushed here."
   value       = aws_ecr_repository.app.repository_url
 }
 
 output "ecs_cluster_name" {
-  value = aws_ecs_cluster.main.name
+  description = "ECS cluster name (for GitHub Actions workflow)"
+  value       = aws_ecs_cluster.main.name
 }
 
 output "ecs_service_name" {
-  value = aws_ecs_service.app.name
+  description = "ECS service name (for GitHub Actions workflow)"
+  value       = aws_ecs_service.app.name
+}
+
+output "task_family_name" {
+  description = "ECS task family name (for GitHub Actions workflow)"
+  value       = aws_ecs_task_definition.app.family
 }
 
 output "codedeploy_app_name" {
-  value = aws_codedeploy_app.app.name
+  description = "CodeDeploy application name (for GitHub Actions workflow)"
+  value       = aws_codedeploy_app.app.name
 }
 
 output "codedeploy_group_name" {
-  value = aws_codedeploy_deployment_group.app.deployment_group_name
+  description = "CodeDeploy deployment group name (for GitHub Actions workflow)"
+  value       = aws_codedeploy_deployment_group.app.deployment_group_name
+}
+
+output "alb_name" {
+  description = "Load balancer name (for GitHub Actions workflow)"
+  value       = aws_lb.main.name
 }
 
 
@@ -52,4 +71,29 @@ output "alerts_topic_arn" {
 output "github_actions_role_arn" {
   description = "ARN of GitHub Actions OIDC role - used for CI/CD deployments."
   value       = aws_iam_role.github_oidc.arn
+}
+
+# Configuration Summary - for validation and documentation
+output "project_name" {
+  description = "Project name used for all resource names"
+  value       = local.project_name_final
+}
+
+output "github_repo" {
+  description = "GitHub repository configured for OIDC"
+  value       = var.github_repo
+}
+
+output "configuration_summary" {
+  description = "Summary of configuration for validation"
+  value = {
+    github_repo         = var.github_repo
+    project_name        = local.project_name_final
+    aws_region          = var.aws_region
+    ecr_repository_name = aws_ecr_repository.app.name
+    ecs_cluster_name    = aws_ecs_cluster.main.name
+    task_family_name    = aws_ecs_task_definition.app.family
+    codedeploy_app_name = aws_codedeploy_app.app.name
+    alb_dns_name        = aws_lb.main.dns_name
+  }
 }

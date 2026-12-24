@@ -1,0 +1,55 @@
+================================================================================
+PHASE 6: END-TO-END VALIDATION
+================================================================================
+
+Validation Date: Thu 24 Dec 2026 02:12:22 PM IST
+Repository Root: /home/mrityunjay/GEN_AI/1-Euron/GenAI-Euron/Live_Classes/6-LLMOps/5-1st Aug- Bluegreen Deployment/practice/p3/bluegreen_test2
+
+STEP 1: Repository Configuration Validation
+============================================
+
+Checking for hardcoded user-specific values...
+✅ PASSED: No hardcoded 'mrityunjay-genai' in source files
+✅ PASSED: No hardcoded AWS account ID in source files
+
+STEP 2: deploy.sh Validation
+============================
+❌ FAILED: deploy.sh still has hardcoded GITHUB_REPO
+❌ FAILED: deploy.sh still has hardcoded REGION
+✅ PASSED: deploy.sh reads from terraform/terraform.tfvars
+✅ PASSED: deploy.sh has --create-tfvars flag
+
+STEP 3: Terraform Validation
+============================
+✅ PASSED: terraform validate
+✅ PASSED: terraform fmt check
+✅ PASSED: terraform/variables.tf github_repo has no hardcoded default
+✅ PASSED: terraform/variables.tf github_repo has no default
+
+STEP 4: Configuration Files Validation
+======================================
+✅ PASSED: terraform/terraform.tfvars.example exists
+✅ PASSED: scripts/validate-config.sh exists
+
+STEP 5: Documentation Validation
+================================
+✅ PASSED: docs/05-setup-guide.md exists
+✅ PASSED: docs/06-oidc-explained.md exists
+✅ PASSED: docs/07-configuration.md exists
+✅ PASSED: README.md mentions terraform/terraform.tfvars
+
+STEP 6: GitHub Actions Workflow Validation
+=========================================
+✅ PASSED: Workflow uses role-to-assume (OIDC)
+✅ PASSED: Workflow has no AWS_ACCESS_KEY_ID
+✅ PASSED: Workflow has no AWS_SECRET_ACCESS_KEY
+✅ PASSED: Workflow has id-token: write permission
+
+STEP 7: Bash Script Syntax Validation
+====================================
+✅ PASSED: deploy.sh bash syntax valid
+✅ PASSED: scripts/validate-config.sh bash syntax valid
+
+================================================================================
+VALIDATION COMPLETE
+================================================================================

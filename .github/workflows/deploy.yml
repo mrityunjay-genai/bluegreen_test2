@@ -14,7 +14,15 @@ on:
   workflow_dispatch:
 
 env:
+  # === AWS Configuration ===
   AWS_REGION: us-east-2
+
+  # === Resource Names (match Terraform project_name variable) ===
+  # These default values match Terraform's default project_name="bluegreen"
+  # To customize them:
+  #   1. Update Terraform: terraform apply -var="project_name=myapp"
+  #   2. Update these values to match (e.g., ECR_REPOSITORY: myapp)
+  # In Phase 3, these will be populated automatically from Terraform outputs.
   ECR_REPOSITORY: bluegreen
   ECS_CLUSTER: bluegreen-cluster
   ECS_SERVICE: bluegreen-service
@@ -24,13 +32,15 @@ env:
   CODEDEPLOY_GROUP: bluegreen-dg
   ALB_NAME: bluegreen-alb
 
+  # === Demo Configuration ===
   # >>> DEMO SWITCH <<<
   # Change this to "green", commit, push. The live page flips colour
   # in front of the class without a single second of downtime.
-  APP_COLOR: blue #default blue
+  APP_COLOR: blue
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   # =========================================================================
@@ -84,8 +94,7 @@ jobs:
       - name: Log in to AWS
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Log in to ECR
