@@ -89,17 +89,27 @@ jobs:
       - name: Load configuration from Terraform outputs
         id: terraform
         run: |
-          cd terraform
-          terraform init -backend=false
+          # Derive resource names from Terraform configuration values
+          # Since we don't have state access in GitHub Actions, derive from the git repo and config
+          GITHUB_REPO="${{ github.repository }}"
+          PROJECT_NAME="${{ vars.PROJECT_NAME }}"
+          if [[ -z "$PROJECT_NAME" ]]; then
+            PROJECT_NAME=$(echo "$GITHUB_REPO" | sed 's|.*/||' | tr '_' '-')
+          fi
 
-          ECR_REPOSITORY=$(terraform output -raw ecr_repository_name 2>/dev/null || echo "")
-          ECS_CLUSTER=$(terraform output -raw ecs_cluster_name 2>/dev/null || echo "")
-          ECS_SERVICE=$(terraform output -raw ecs_service_name 2>/dev/null || echo "")
-          TASK_FAMILY=$(terraform output -raw task_family_name 2>/dev/null || echo "")
-          CODEDEPLOY_APP=$(terraform output -raw codedeploy_app_name 2>/dev/null || echo "")
-          CODEDEPLOY_GROUP=$(terraform output -raw codedeploy_group_name 2>/dev/null || echo "")
-          ALB_NAME=$(terraform output -raw alb_name 2>/dev/null || echo "")
-          APP_COLOR=$(terraform output -raw app_color 2>/dev/null || echo "blue")
+          # Derive resource names using the same logic as Terraform
+          ECR_REPOSITORY="$PROJECT_NAME"
+          ECS_CLUSTER="$PROJECT_NAME-cluster"
+          ECS_SERVICE="$PROJECT_NAME-service"
+          TASK_FAMILY="$PROJECT_NAME-task"
+          CODEDEPLOY_APP="$PROJECT_NAME-app"
+          CODEDEPLOY_GROUP="$PROJECT_NAME-dg"
+          APP_COLOR="blue"
+
+          # Query actual ALB name from AWS (it has a unique ID that we don't know)
+          ALB_NAME=$(aws elbv2 describe-load-balancers --region "${{ env.AWS_REGION }}" \
+            --query "LoadBalancers[?Tags[?Key=='Project' && Value=='$PROJECT_NAME']].LoadBalancerName" \
+            --output text 2>/dev/null | head -1)
 
           # Export as step outputs for use in subsequent steps
           echo "ecr_repository=$ECR_REPOSITORY" >> "$GITHUB_OUTPUT"
