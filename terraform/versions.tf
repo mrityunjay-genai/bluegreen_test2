@@ -15,7 +15,7 @@ provider "aws" {
   # Every resource below automatically gets these tags.
   default_tags {
     tags = {
-      Project   = var.project_name
+      Project   = local.project_name_final
       ManagedBy = "Terraform"
     }
   }

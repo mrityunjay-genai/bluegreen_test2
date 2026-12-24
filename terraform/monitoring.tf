@@ -19,7 +19,7 @@
 #      Set alert_email in terraform.tfvars and confirm the email AWS sends you.
 # -----------------------------------------------------------------------------
 resource "aws_sns_topic" "alerts" {
-  name = "${var.project_name}-alerts"
+  name = "${local.project_name_final}-alerts"
 }
 
 resource "aws_sns_topic_subscription" "email" {
@@ -37,13 +37,13 @@ resource "aws_sns_topic_subscription" "email" {
 #      you can alarm on. This is the bridge from "logs" to "monitoring".
 # -----------------------------------------------------------------------------
 resource "aws_cloudwatch_log_metric_filter" "errors" {
-  name           = "${var.project_name}-error-lines"
+  name           = "${local.project_name_final}-error-lines"
   log_group_name = aws_cloudwatch_log_group.app.name
   pattern        = "{ $.level = \"ERROR\" }"
 
   metric_transformation {
     name          = "AppErrorCount"
-    namespace     = var.project_name
+    namespace     = local.project_name_final
     value         = "1"
     default_value = "0"
   }
@@ -67,7 +67,7 @@ resource "aws_cloudwatch_log_metric_filter" "errors" {
 
 # Is it failing? The load balancer counts 5xx responses for us.
 resource "aws_cloudwatch_metric_alarm" "alb_5xx" {
-  alarm_name          = "${var.project_name}-5xx-errors"
+  alarm_name          = "${local.project_name_final}-5xx-errors"
   alarm_description   = "The app returned more than 5 server errors in 5 minutes."
   namespace           = "AWS/ApplicationELB"
   metric_name         = "HTTPCode_Target_5XX_Count"
@@ -86,7 +86,7 @@ resource "aws_cloudwatch_metric_alarm" "alb_5xx" {
 
 # Is it slow? p95, not average - averages hide the users who are suffering.
 resource "aws_cloudwatch_metric_alarm" "alb_latency" {
-  alarm_name          = "${var.project_name}-slow-responses"
+  alarm_name          = "${local.project_name_final}-slow-responses"
   alarm_description   = "95% of requests should finish in under 1 second."
   namespace           = "AWS/ApplicationELB"
   metric_name         = "TargetResponseTime"
@@ -111,7 +111,7 @@ resource "aws_cloudwatch_metric_alarm" "alb_latency" {
 # scream forever while the site is perfectly fine. Alert on the symptom the
 # user feels (a 503), not on the state of one half of the machinery.
 resource "aws_cloudwatch_metric_alarm" "no_healthy_targets" {
-  alarm_name          = "${var.project_name}-no-healthy-targets"
+  alarm_name          = "${local.project_name_final}-no-healthy-targets"
   alarm_description   = "The load balancer had no healthy container and returned 503 to users."
   namespace           = "AWS/ApplicationELB"
   metric_name         = "HTTPCode_ELB_5XX_Count"
@@ -130,7 +130,7 @@ resource "aws_cloudwatch_metric_alarm" "no_healthy_targets" {
 
 # Are the containers running out of room? (Saturation.)
 resource "aws_cloudwatch_metric_alarm" "cpu_high" {
-  alarm_name          = "${var.project_name}-cpu-high"
+  alarm_name          = "${local.project_name_final}-cpu-high"
   alarm_description   = "ECS service CPU above 80% over five minutes."
   namespace           = "AWS/ECS"
   metric_name         = "CPUUtilization"
@@ -151,9 +151,9 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high" {
 
 # Did the app log an ERROR line? Uses the metric we created in 10b.
 resource "aws_cloudwatch_metric_alarm" "app_error_lines" {
-  alarm_name          = "${var.project_name}-error-log-lines"
+  alarm_name          = "${local.project_name_final}-error-log-lines"
   alarm_description   = "The application logged ERROR lines."
-  namespace           = var.project_name
+  namespace           = local.project_name_final
   metric_name         = aws_cloudwatch_log_metric_filter.errors.metric_transformation[0].name
   statistic           = "Sum"
   period              = 60
@@ -170,7 +170,7 @@ resource "aws_cloudwatch_metric_alarm" "app_error_lines" {
 #      CloudWatch. Open it during a deployment and watch the shift happen.
 # -----------------------------------------------------------------------------
 resource "aws_cloudwatch_dashboard" "main" {
-  dashboard_name = "${var.project_name}-overview"
+  dashboard_name = "${local.project_name_final}-overview"
 
   dashboard_body = jsonencode({
     widgets = [
