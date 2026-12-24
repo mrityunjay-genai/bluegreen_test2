@@ -53,6 +53,17 @@ variable "image_tag" {
   default     = "latest"
 }
 
+variable "app_color" {
+  description = "Application color for the blue-green demo (blue or green). Change this to flip the demo."
+  type        = string
+  default     = "blue"
+
+  validation {
+    condition     = contains(["blue", "green"], var.app_color)
+    error_message = "app_color must be either 'blue' or 'green'"
+  }
+}
+
 # =============================================================================
 # Local values: derived from input variables
 # =============================================================================

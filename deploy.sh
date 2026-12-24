@@ -136,6 +136,9 @@ if [[ "$CREATE_TFVARS" == true ]]; then
 github_repo = "${GITHUB_REPO}"
 aws_region = "${REGION}"
 
+# Demo Configuration - Change this to "green" to flip the demo
+app_color = "blue"
+
 # Optional: Override these if needed
 # project_name = "myapp"
 # desired_count = 2
@@ -173,10 +176,12 @@ GITHUB_REPO=$(parse_hcl_var "github_repo" "$TF_DIR/terraform.tfvars")
 REGION=$(parse_hcl_var "aws_region" "$TF_DIR/terraform.tfvars")
 PROJECT_NAME=$(parse_hcl_var "project_name" "$TF_DIR/terraform.tfvars")
 DESIRED_COUNT=$(parse_hcl_var "desired_count" "$TF_DIR/terraform.tfvars")
+APP_COLOR=$(parse_hcl_var "app_color" "$TF_DIR/terraform.tfvars")
 
 # Apply defaults
 REGION="${REGION:-us-east-2}"
 DESIRED_COUNT="${DESIRED_COUNT:-2}"
+APP_COLOR="${APP_COLOR:-blue}"
 # project_name defaults are handled by Terraform locals
 
 # Validate github_repo is set and in correct format
@@ -199,6 +204,7 @@ info "GitHub Repo:  $GITHUB_REPO"
 info "AWS Region:   $REGION"
 info "Project Name: ${PROJECT_NAME:-(auto-derived from github_repo)}"
 info "Desired Count: $DESIRED_COUNT"
+info "App Color:    $APP_COLOR"
 info "========================================"
 echo ""
 

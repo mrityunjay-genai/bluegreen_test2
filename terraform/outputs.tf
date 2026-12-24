@@ -84,12 +84,18 @@ output "github_repo" {
   value       = var.github_repo
 }
 
+output "app_color" {
+  description = "Application color for blue-green demo (blue or green)"
+  value       = var.app_color
+}
+
 output "configuration_summary" {
   description = "Summary of configuration for validation"
   value = {
     github_repo         = var.github_repo
     project_name        = local.project_name_final
     aws_region          = var.aws_region
+    app_color           = var.app_color
     ecr_repository_name = aws_ecr_repository.app.name
     ecs_cluster_name    = aws_ecs_cluster.main.name
     task_family_name    = aws_ecs_task_definition.app.family
