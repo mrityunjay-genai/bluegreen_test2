@@ -75,6 +75,15 @@ jobs:
             echo "name=testing" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Verify AWS Role Secret Exists
+        run: |
+          if [ -z "${{ secrets.AWS_ROLE_ARN }}" ]; then
+            echo "❌ AWS_ROLE_ARN secret is missing"
+            exit 1
+          else
+            echo "✅ AWS_ROLE_ARN secret is configured"
+          fi
+
       - name: Log in to AWS
         uses: aws-actions/configure-aws-credentials@v4
         with:
