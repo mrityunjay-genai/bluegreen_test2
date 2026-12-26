@@ -107,10 +107,18 @@ jobs:
               echo "Token obtained ✓"
               echo ""
               echo "Decoded Token Claims:"
-              echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null | jq . || echo "(Could not decode)"
-            fi
-          else
-            echo "OIDC Token Request Not Available ✗"
+              # echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null | jq . || echo "(Could not decode)"
+              PAYLOAD=$(echo "$TOKEN" | cut -d. -f2)
+
+              # Add padding for base64url decoding
+              while [ $(( ${#PAYLOAD} % 4 )) -ne 0 ]; do
+                PAYLOAD="${PAYLOAD}="
+              done
+
+              echo "$PAYLOAD" | tr '_-' '/+' | base64 -d | jq . || echo "Failed to decode token"
+                          fi
+                        else
+                          echo "OIDC Token Request Not Available ✗"
           fi
 
       - name: Log in to AWS
