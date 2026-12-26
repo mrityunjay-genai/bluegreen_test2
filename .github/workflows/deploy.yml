@@ -84,6 +84,35 @@ jobs:
             echo "✅ AWS_ROLE_ARN secret is configured"
           fi
 
+      - name: Debug OIDC Token Claims
+        run: |
+          # GitHub Actions provides token request URL and token
+          echo "GitHub Actions Context:"
+          echo "  Repository: ${{ github.repository }}"
+          echo "  Ref: ${{ github.ref }}"
+          echo "  Ref Name: ${{ github.ref_name }}"
+          echo "  Event: ${{ github.event_name }}"
+          echo ""
+          echo "Expected OIDC Subject:"
+          echo "  repo:${{ github.repository }}:ref:${{ github.ref }}"
+          echo ""
+          echo "Role to Assume:"
+          echo "  ${{ secrets.AWS_ROLE_ARN }}"
+          echo ""
+          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
+            echo "OIDC Token Request Available ✓"
+            echo "Requesting token from: $ACTIONS_ID_TOKEN_REQUEST_URL"
+            TOKEN=$(curl -s "$ACTIONS_ID_TOKEN_REQUEST_URL" -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" | jq -r '.token')
+            if [ -n "$TOKEN" ]; then
+              echo "Token obtained ✓"
+              echo ""
+              echo "Decoded Token Claims:"
+              echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null | jq . || echo "(Could not decode)"
+            fi
+          else
+            echo "OIDC Token Request Not Available ✗"
+          fi
+
       - name: Log in to AWS
         uses: aws-actions/configure-aws-credentials@v4
         with:
