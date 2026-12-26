@@ -1,0 +1,2068 @@
+{
+  "version": 4,
+  "terraform_version": "1.15.8",
+  "serial": 1341,
+  "lineage": "7736b706-5654-0ce2-1f1e-b36afe3a3b87",
+  "outputs": {
+    "alb_name": {
+      "value": "bluegreen-test2-alb",
+      "type": "string"
+    },
+    "alerts_topic_arn": {
+      "value": "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts",
+      "type": "string"
+    },
+    "app_color": {
+      "value": "blue",
+      "type": "string"
+    },
+    "app_url": {
+      "value": "http://bluegreen-test2-alb-420438552.us-east-2.elb.amazonaws.com",
+      "type": "string"
+    },
+    "cloudwatch_dashboard_url": {
+      "value": "https://us-east-2.console.aws.amazon.com/cloudwatch/home?region=us-east-2#dashboards:name=bluegreen-test2-overview",
+      "type": "string"
+    },
+    "codedeploy_app_name": {
+      "value": "bluegreen-test2-app",
+      "type": "string"
+    },
+    "codedeploy_group_name": {
+      "value": "bluegreen-test2-dg",
+      "type": "string"
+    },
+    "configuration_summary": {
+      "value": {
+        "alb_dns_name": "bluegreen-test2-alb-420438552.us-east-2.elb.amazonaws.com",
+        "app_color": "blue",
+        "aws_region": "us-east-2",
+        "codedeploy_app_name": "bluegreen-test2-app",
+        "ecr_repository_name": "bluegreen-test2",
+        "ecs_cluster_name": "bluegreen-test2-cluster",
+        "github_repo": "mrityunjay-genai/bluegreen_test2",
+        "project_name": "bluegreen-test2",
+        "task_family_name": "bluegreen-test2-task"
+      },
+      "type": [
+        "object",
+        {
+          "alb_dns_name": "string",
+          "app_color": "string",
+          "aws_region": "string",
+          "codedeploy_app_name": "string",
+          "ecr_repository_name": "string",
+          "ecs_cluster_name": "string",
+          "github_repo": "string",
+          "project_name": "string",
+          "task_family_name": "string"
+        }
+      ]
+    },
+    "ecr_repository_name": {
+      "value": "bluegreen-test2",
+      "type": "string"
+    },
+    "ecr_repository_url": {
+      "value": "386986622779.dkr.ecr.us-east-2.amazonaws.com/bluegreen-test2",
+      "type": "string"
+    },
+    "ecs_cluster_name": {
+      "value": "bluegreen-test2-cluster",
+      "type": "string"
+    },
+    "ecs_service_name": {
+      "value": "bluegreen-test2-service",
+      "type": "string"
+    },
+    "github_actions_role_arn": {
+      "value": "arn:aws:iam::386986622779:role/bluegreen-test2-github-oidc-role",
+      "type": "string"
+    },
+    "github_repo": {
+      "value": "mrityunjay-genai/bluegreen_test2",
+      "type": "string"
+    },
+    "log_group_name": {
+      "value": "/ecs/bluegreen-test2",
+      "type": "string"
+    },
+    "project_name": {
+      "value": "bluegreen-test2",
+      "type": "string"
+    },
+    "task_execution_role_arn": {
+      "value": "arn:aws:iam::386986622779:role/bluegreen-test2-ecs-execution-role",
+      "type": "string"
+    },
+    "task_family_name": {
+      "value": "bluegreen-test2-task",
+      "type": "string"
+    },
+    "test_url": {
+      "value": "http://bluegreen-test2-alb-420438552.us-east-2.elb.amazonaws.com:9000",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "data",
+      "type": "aws_availability_zones",
+      "name": "available",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "all_availability_zones": null,
+            "exclude_names": null,
+            "exclude_zone_ids": null,
+            "filter": null,
+            "group_names": [
+              "us-east-2-zg-1"
+            ],
+            "id": "us-east-2",
+            "names": [
+              "us-east-2a",
+              "us-east-2b",
+              "us-east-2c"
+            ],
+            "state": "available",
+            "timeouts": null,
+            "zone_ids": [
+              "use2-az1",
+              "use2-az2",
+              "use2-az3"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_dashboard",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "dashboard_arn": "arn:aws:cloudwatch::386986622779:dashboard/bluegreen-test2-overview",
+            "dashboard_body": "{\"widgets\":[{\"height\":6,\"properties\":{\"metrics\":[[\"AWS/ApplicationELB\",\"RequestCount\",\"LoadBalancer\",\"app/bluegreen-test2-alb/c971c9c790fd38af\",{\"label\":\"Requests\",\"stat\":\"Sum\"}],[\".\",\"HTTPCode_Target_5XX_Count\",\".\",\".\",{\"color\":\"#d62728\",\"label\":\"5xx errors\",\"stat\":\"Sum\"}],[\".\",\"HTTPCode_Target_2XX_Count\",\".\",\".\",{\"color\":\"#2ca02c\",\"label\":\"2xx OK\",\"stat\":\"Sum\"}]],\"period\":60,\"region\":\"us-east-2\",\"title\":\"1. Traffic and 2. Errors\",\"view\":\"timeSeries\"},\"type\":\"metric\",\"width\":12,\"x\":0,\"y\":0},{\"height\":6,\"properties\":{\"metrics\":[[\"AWS/ApplicationELB\",\"TargetResponseTime\",\"LoadBalancer\",\"app/bluegreen-test2-alb/c971c9c790fd38af\",{\"label\":\"p50 typical\",\"stat\":\"p50\"}],[\"...\",{\"label\":\"p95 slowest 5%\",\"stat\":\"p95\"}]],\"period\":60,\"region\":\"us-east-2\",\"title\":\"3. Latency (p50 vs p95)\",\"view\":\"timeSeries\"},\"type\":\"metric\",\"width\":12,\"x\":12,\"y\":0},{\"height\":6,\"properties\":{\"metrics\":[[\"AWS/ECS\",\"CPUUtilization\",\"ClusterName\",\"bluegreen-test2-cluster\",\"ServiceName\",\"bluegreen-test2-service\",{\"label\":\"CPU %\",\"stat\":\"Average\"}],[\".\",\"MemoryUtilization\",\".\",\".\",\".\",\".\",{\"label\":\"Memory %\",\"stat\":\"Average\"}]],\"period\":60,\"region\":\"us-east-2\",\"title\":\"4. Saturation - CPU and memory of the containers\",\"view\":\"timeSeries\"},\"type\":\"metric\",\"width\":12,\"x\":0,\"y\":6},{\"height\":6,\"properties\":{\"metrics\":[[\"AWS/ApplicationELB\",\"HealthyHostCount\",\"LoadBalancer\",\"app/bluegreen-test2-alb/c971c9c790fd38af\",\"TargetGroup\",\"targetgroup/bluegreen-test2-blue/28c6d567babf26f1\",{\"label\":\"blue\",\"stat\":\"Average\"}],[\".\",\".\",\".\",\".\",\".\",\"targetgroup/bluegreen-test2-green/f74d874581dc9067\",{\"label\":\"green\",\"stat\":\"Average\"}]],\"period\":60,\"region\":\"us-east-2\",\"title\":\"Healthy containers per target group (blue vs green)\",\"view\":\"timeSeries\"},\"type\":\"metric\",\"width\":12,\"x\":12,\"y\":6},{\"height\":6,\"properties\":{\"query\":\"SOURCE '/ecs/bluegreen-test2' | fields @timestamp, level, status, duration_ms, path, request_id\\n| sort @timestamp desc\\n| limit 50\",\"region\":\"us-east-2\",\"title\":\"Recent application logs (CloudWatch Logs Insights)\",\"view\":\"table\"},\"type\":\"log\",\"width\":24,\"x\":0,\"y\":12}]}",
+            "dashboard_name": "bluegreen-test2-overview",
+            "id": "bluegreen-test2-overview"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_cloudwatch_log_group.app",
+            "aws_ecr_repository.app",
+            "aws_ecs_cluster.main",
+            "aws_ecs_service.app",
+            "aws_ecs_task_definition.app",
+            "aws_iam_role.ecs_execution",
+            "aws_lb.main",
+            "aws_lb_listener.prod",
+            "aws_lb_target_group.blue",
+            "aws_lb_target_group.green",
+            "aws_security_group.alb",
+            "aws_security_group.ecs",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_group",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:logs:us-east-2:386986622779:log-group:/ecs/bluegreen-test2",
+            "id": "/ecs/bluegreen-test2",
+            "kms_key_id": "",
+            "log_group_class": "STANDARD",
+            "name": "/ecs/bluegreen-test2",
+            "name_prefix": "",
+            "retention_in_days": 7,
+            "skip_destroy": false,
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_metric_filter",
+      "name": "errors",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "bluegreen-test2-error-lines",
+            "log_group_name": "/ecs/bluegreen-test2",
+            "metric_transformation": [
+              {
+                "default_value": "0",
+                "dimensions": {},
+                "name": "AppErrorCount",
+                "namespace": "bluegreen-test2",
+                "unit": "None",
+                "value": "1"
+              }
+            ],
+            "name": "bluegreen-test2-error-lines",
+            "pattern": "{ $.level = \"ERROR\" }"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_cloudwatch_log_group.app"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "alb_5xx",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts"
+            ],
+            "alarm_description": "The app returned more than 5 server errors in 5 minutes.",
+            "alarm_name": "bluegreen-test2-5xx-errors",
+            "arn": "arn:aws:cloudwatch:us-east-2:386986622779:alarm:bluegreen-test2-5xx-errors",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "LoadBalancer": "app/bluegreen-test2-alb/c971c9c790fd38af"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 1,
+            "extended_statistic": "",
+            "id": "bluegreen-test2-5xx-errors",
+            "insufficient_data_actions": [],
+            "metric_name": "HTTPCode_Target_5XX_Count",
+            "metric_query": [],
+            "namespace": "AWS/ApplicationELB",
+            "ok_actions": [
+              "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts"
+            ],
+            "period": 300,
+            "statistic": "Sum",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "threshold": 5,
+            "threshold_metric_id": "",
+            "treat_missing_data": "notBreaching",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "aws_lb.main",
+            "aws_security_group.alb",
+            "aws_sns_topic.alerts",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "alb_latency",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts"
+            ],
+            "alarm_description": "95% of requests should finish in under 1 second.",
+            "alarm_name": "bluegreen-test2-slow-responses",
+            "arn": "arn:aws:cloudwatch:us-east-2:386986622779:alarm:bluegreen-test2-slow-responses",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "LoadBalancer": "app/bluegreen-test2-alb/c971c9c790fd38af"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 1,
+            "extended_statistic": "p95",
+            "id": "bluegreen-test2-slow-responses",
+            "insufficient_data_actions": [],
+            "metric_name": "TargetResponseTime",
+            "metric_query": [],
+            "namespace": "AWS/ApplicationELB",
+            "ok_actions": [],
+            "period": 300,
+            "statistic": "",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "threshold": 1,
+            "threshold_metric_id": "",
+            "treat_missing_data": "notBreaching",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "aws_lb.main",
+            "aws_security_group.alb",
+            "aws_sns_topic.alerts",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "app_error_lines",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts"
+            ],
+            "alarm_description": "The application logged ERROR lines.",
+            "alarm_name": "bluegreen-test2-error-log-lines",
+            "arn": "arn:aws:cloudwatch:us-east-2:386986622779:alarm:bluegreen-test2-error-log-lines",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {},
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 1,
+            "extended_statistic": "",
+            "id": "bluegreen-test2-error-log-lines",
+            "insufficient_data_actions": [],
+            "metric_name": "AppErrorCount",
+            "metric_query": [],
+            "namespace": "bluegreen-test2",
+            "ok_actions": [],
+            "period": 60,
+            "statistic": "Sum",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "threshold": 5,
+            "threshold_metric_id": "",
+            "treat_missing_data": "notBreaching",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "aws_cloudwatch_log_group.app",
+            "aws_cloudwatch_log_metric_filter.errors",
+            "aws_sns_topic.alerts"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "cpu_high",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts"
+            ],
+            "alarm_description": "ECS service CPU above 80% over five minutes.",
+            "alarm_name": "bluegreen-test2-cpu-high",
+            "arn": "arn:aws:cloudwatch:us-east-2:386986622779:alarm:bluegreen-test2-cpu-high",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "ClusterName": "bluegreen-test2-cluster",
+              "ServiceName": "bluegreen-test2-service"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 1,
+            "extended_statistic": "",
+            "id": "bluegreen-test2-cpu-high",
+            "insufficient_data_actions": [],
+            "metric_name": "CPUUtilization",
+            "metric_query": [],
+            "namespace": "AWS/ECS",
+            "ok_actions": [],
+            "period": 300,
+            "statistic": "Average",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "threshold": 80,
+            "threshold_metric_id": "",
+            "treat_missing_data": "notBreaching",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "aws_cloudwatch_log_group.app",
+            "aws_ecr_repository.app",
+            "aws_ecs_cluster.main",
+            "aws_ecs_service.app",
+            "aws_ecs_task_definition.app",
+            "aws_iam_role.ecs_execution",
+            "aws_lb.main",
+            "aws_lb_listener.prod",
+            "aws_lb_target_group.blue",
+            "aws_lb_target_group.green",
+            "aws_security_group.alb",
+            "aws_security_group.ecs",
+            "aws_sns_topic.alerts",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "no_healthy_targets",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts"
+            ],
+            "alarm_description": "The load balancer had no healthy container and returned 503 to users.",
+            "alarm_name": "bluegreen-test2-no-healthy-targets",
+            "arn": "arn:aws:cloudwatch:us-east-2:386986622779:alarm:bluegreen-test2-no-healthy-targets",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "LoadBalancer": "app/bluegreen-test2-alb/c971c9c790fd38af"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 1,
+            "extended_statistic": "",
+            "id": "bluegreen-test2-no-healthy-targets",
+            "insufficient_data_actions": [],
+            "metric_name": "HTTPCode_ELB_5XX_Count",
+            "metric_query": [],
+            "namespace": "AWS/ApplicationELB",
+            "ok_actions": [
+              "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts"
+            ],
+            "period": 300,
+            "statistic": "Sum",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "threshold": 0,
+            "threshold_metric_id": "",
+            "treat_missing_data": "notBreaching",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "aws_lb.main",
+            "aws_security_group.alb",
+            "aws_sns_topic.alerts",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_codedeploy_app",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "application_id": "f072c63e-50d6-48da-a7c5-ae87442b9a3e",
+            "arn": "arn:aws:codedeploy:us-east-2:386986622779:application:bluegreen-test2-app",
+            "compute_platform": "ECS",
+            "github_account_name": "",
+            "id": "f072c63e-50d6-48da-a7c5-ae87442b9a3e:bluegreen-test2-app",
+            "linked_to_github": false,
+            "name": "bluegreen-test2-app",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_codedeploy_deployment_group",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "alarm_configuration": [],
+            "app_name": "bluegreen-test2-app",
+            "arn": "arn:aws:codedeploy:us-east-2:386986622779:deploymentgroup:bluegreen-test2-app/bluegreen-test2-dg",
+            "auto_rollback_configuration": [
+              {
+                "enabled": true,
+                "events": [
+                  "DEPLOYMENT_FAILURE"
+                ]
+              }
+            ],
+            "autoscaling_groups": [],
+            "blue_green_deployment_config": [
+              {
+                "deployment_ready_option": [
+                  {
+                    "action_on_timeout": "CONTINUE_DEPLOYMENT",
+                    "wait_time_in_minutes": 0
+                  }
+                ],
+                "green_fleet_provisioning_option": [],
+                "terminate_blue_instances_on_deployment_success": [
+                  {
+                    "action": "TERMINATE",
+                    "termination_wait_time_in_minutes": 1
+                  }
+                ]
+              }
+            ],
+            "compute_platform": "ECS",
+            "deployment_config_name": "CodeDeployDefault.ECSAllAtOnce",
+            "deployment_group_id": "d8f7565f-bf24-4e10-ac80-8a5ecd14f33b",
+            "deployment_group_name": "bluegreen-test2-dg",
+            "deployment_style": [
+              {
+                "deployment_option": "WITH_TRAFFIC_CONTROL",
+                "deployment_type": "BLUE_GREEN"
+              }
+            ],
+            "ec2_tag_filter": [],
+            "ec2_tag_set": [],
+            "ecs_service": [
+              {
+                "cluster_name": "bluegreen-test2-cluster",
+                "service_name": "bluegreen-test2-service"
+              }
+            ],
+            "id": "d8f7565f-bf24-4e10-ac80-8a5ecd14f33b",
+            "load_balancer_info": [
+              {
+                "elb_info": [],
+                "target_group_info": [],
+                "target_group_pair_info": [
+                  {
+                    "prod_traffic_route": [
+                      {
+                        "listener_arns": [
+                          "arn:aws:elasticloadbalancing:us-east-2:386986622779:listener/app/bluegreen-test2-alb/c971c9c790fd38af/db5e23115eceff25"
+                        ]
+                      }
+                    ],
+                    "target_group": [
+                      {
+                        "name": "bluegreen-test2-blue"
+                      },
+                      {
+                        "name": "bluegreen-test2-green"
+                      }
+                    ],
+                    "test_traffic_route": [
+                      {
+                        "listener_arns": [
+                          "arn:aws:elasticloadbalancing:us-east-2:386986622779:listener/app/bluegreen-test2-alb/c971c9c790fd38af/aebd445d6ebd3534"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "on_premises_instance_tag_filter": [],
+            "outdated_instances_strategy": "UPDATE",
+            "service_role_arn": "arn:aws:iam::386986622779:role/bluegreen-test2-codedeploy-role",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "termination_hook_enabled": false,
+            "trigger_configuration": []
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_cloudwatch_log_group.app",
+            "aws_codedeploy_app.app",
+            "aws_ecr_repository.app",
+            "aws_ecs_cluster.main",
+            "aws_ecs_service.app",
+            "aws_ecs_task_definition.app",
+            "aws_iam_role.codedeploy",
+            "aws_iam_role.ecs_execution",
+            "aws_lb.main",
+            "aws_lb_listener.prod",
+            "aws_lb_listener.test",
+            "aws_lb_target_group.blue",
+            "aws_lb_target_group.green",
+            "aws_security_group.alb",
+            "aws_security_group.ecs",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecr_repository",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ecr:us-east-2:386986622779:repository/bluegreen-test2",
+            "encryption_configuration": [
+              {
+                "encryption_type": "AES256",
+                "kms_key": ""
+              }
+            ],
+            "force_delete": true,
+            "id": "bluegreen-test2",
+            "image_scanning_configuration": [
+              {
+                "scan_on_push": true
+              }
+            ],
+            "image_tag_mutability": "MUTABLE",
+            "name": "bluegreen-test2",
+            "registry_id": "386986622779",
+            "repository_url": "386986622779.dkr.ecr.us-east-2.amazonaws.com/bluegreen-test2",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxMjAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_cluster",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ecs:us-east-2:386986622779:cluster/bluegreen-test2-cluster",
+            "configuration": [],
+            "id": "arn:aws:ecs:us-east-2:386986622779:cluster/bluegreen-test2-cluster",
+            "name": "bluegreen-test2-cluster",
+            "service_connect_defaults": [],
+            "setting": [
+              {
+                "name": "containerInsights",
+                "value": "disabled"
+              }
+            ],
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_service",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "alarms": [],
+            "availability_zone_rebalancing": "DISABLED",
+            "capacity_provider_strategy": [],
+            "cluster": "arn:aws:ecs:us-east-2:386986622779:cluster/bluegreen-test2-cluster",
+            "deployment_circuit_breaker": [],
+            "deployment_controller": [
+              {
+                "type": "CODE_DEPLOY"
+              }
+            ],
+            "deployment_maximum_percent": 200,
+            "deployment_minimum_healthy_percent": 100,
+            "desired_count": 2,
+            "enable_ecs_managed_tags": false,
+            "enable_execute_command": false,
+            "force_delete": null,
+            "force_new_deployment": null,
+            "health_check_grace_period_seconds": 60,
+            "iam_role": "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+            "id": "arn:aws:ecs:us-east-2:386986622779:service/bluegreen-test2-cluster/bluegreen-test2-service",
+            "launch_type": "FARGATE",
+            "load_balancer": [
+              {
+                "container_name": "app",
+                "container_port": 8000,
+                "elb_name": "",
+                "target_group_arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:targetgroup/bluegreen-test2-blue/28c6d567babf26f1"
+              }
+            ],
+            "name": "bluegreen-test2-service",
+            "network_configuration": [
+              {
+                "assign_public_ip": true,
+                "security_groups": [
+                  "sg-0cc1faf7741aad535"
+                ],
+                "subnets": [
+                  "subnet-0a007306d12e1f80e",
+                  "subnet-0ba7825aa74f2e34d"
+                ]
+              }
+            ],
+            "ordered_placement_strategy": [],
+            "placement_constraints": [],
+            "platform_version": "1.4.0",
+            "propagate_tags": "NONE",
+            "scheduling_strategy": "REPLICA",
+            "service_connect_configuration": [],
+            "service_registries": [],
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "task_definition": "arn:aws:ecs:us-east-2:386986622779:task-definition/bluegreen-test2-task:4",
+            "timeouts": null,
+            "triggers": {},
+            "volume_configuration": [],
+            "vpc_lattice_configurations": [],
+            "wait_for_steady_state": false
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_cloudwatch_log_group.app",
+            "aws_ecr_repository.app",
+            "aws_ecs_cluster.main",
+            "aws_ecs_task_definition.app",
+            "aws_iam_role.ecs_execution",
+            "aws_lb.main",
+            "aws_lb_listener.prod",
+            "aws_lb_target_group.blue",
+            "aws_lb_target_group.green",
+            "aws_security_group.alb",
+            "aws_security_group.ecs",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_task_definition",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ecs:us-east-2:386986622779:task-definition/bluegreen-test2-task:4",
+            "arn_without_revision": "arn:aws:ecs:us-east-2:386986622779:task-definition/bluegreen-test2-task",
+            "container_definitions": "[{\"environment\":[{\"name\":\"APP_COLOR\",\"value\":\"blue\"},{\"name\":\"APP_VERSION\",\"value\":\"1.0.0\"},{\"name\":\"ENVIRONMENT\",\"value\":\"production\"}],\"essential\":true,\"image\":\"386986622779.dkr.ecr.us-east-2.amazonaws.com/bluegreen-test2:latest\",\"logConfiguration\":{\"logDriver\":\"awslogs\",\"options\":{\"awslogs-stream-prefix\":\"ecs\",\"awslogs-group\":\"/ecs/bluegreen-test2\",\"awslogs-region\":\"us-east-2\"}},\"mountPoints\":[],\"name\":\"app\",\"portMappings\":[{\"containerPort\":8000,\"hostPort\":8000,\"protocol\":\"tcp\"}],\"systemControls\":[],\"volumesFrom\":[]}]",
+            "cpu": "256",
+            "enable_fault_injection": false,
+            "ephemeral_storage": [],
+            "execution_role_arn": "arn:aws:iam::386986622779:role/bluegreen-test2-ecs-execution-role",
+            "family": "bluegreen-test2-task",
+            "id": "bluegreen-test2-task",
+            "inference_accelerator": [],
+            "ipc_mode": "",
+            "memory": "512",
+            "network_mode": "awsvpc",
+            "pid_mode": "",
+            "placement_constraints": [],
+            "proxy_configuration": [],
+            "requires_compatibilities": [
+              "FARGATE"
+            ],
+            "revision": 4,
+            "runtime_platform": [],
+            "skip_destroy": false,
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "task_role_arn": "",
+            "track_latest": false,
+            "volume": []
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "aws_cloudwatch_log_group.app",
+            "aws_ecr_repository.app",
+            "aws_iam_role.ecs_execution"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_openid_connect_provider",
+      "name": "github",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::386986622779:oidc-provider/token.actions.githubusercontent.com",
+            "client_id_list": [
+              "sts.amazonaws.com"
+            ],
+            "id": "arn:aws:iam::386986622779:oidc-provider/token.actions.githubusercontent.com",
+            "tags": {
+              "Name": "bluegreen-test2-github-oidc"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-github-oidc",
+              "Project": "bluegreen-test2"
+            },
+            "thumbprint_list": [
+              "6938fd4d98bab03faadb97b34396831e3780aea1"
+            ],
+            "url": "token.actions.githubusercontent.com"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "codedeploy",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::386986622779:role/bluegreen-test2-codedeploy-role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"codedeploy.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-24T18:37:10Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "bluegreen-test2-codedeploy-role",
+            "inline_policy": [],
+            "managed_policy_arns": [
+              "arn:aws:iam::aws:policy/AWSCodeDeployRoleForECS"
+            ],
+            "max_session_duration": 3600,
+            "name": "bluegreen-test2-codedeploy-role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "unique_id": "AROAVUGRTH45XGOD37MGA"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "ecs_execution",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::386986622779:role/bluegreen-test2-ecs-execution-role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ecs-tasks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-24T18:37:10Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "bluegreen-test2-ecs-execution-role",
+            "inline_policy": [],
+            "managed_policy_arns": [
+              "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+            ],
+            "max_session_duration": 3600,
+            "name": "bluegreen-test2-ecs-execution-role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "unique_id": "AROAVUGRTH45Y32GSMWFS"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "github_oidc",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::386986622779:role/bluegreen-test2-github-oidc-role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"},\"StringLike\":{\"token.actions.githubusercontent.com:sub\":[\"repo:mrityunjay-genai/bluegreen_test2:*\",\"repo:mrityunjay-genai@*/bluegreen_test2@*:*\"]}},\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::386986622779:oidc-provider/token.actions.githubusercontent.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-24T18:37:11Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "bluegreen-test2-github-oidc-role",
+            "inline_policy": [
+              {
+                "name": "bluegreen-test2-github-oidc-policy",
+                "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"ecr:GetAuthorizationToken\",\"ecr:BatchGetImage\",\"ecr:GetDownloadUrlForLayer\",\"ecr:PutImage\",\"ecr:InitiateLayerUpload\",\"ecr:UploadLayerPart\",\"ecr:CompleteLayerUpload\",\"ecr:DescribeRepositories\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"ecs:DescribeClusters\",\"ecs:DescribeServices\",\"ecs:DescribeTaskDefinition\",\"ecs:DescribeTasks\",\"ecs:ListTasks\",\"ecs:UpdateService\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"codedeploy:CreateDeployment\",\"codedeploy:GetDeployment\",\"codedeploy:GetDeploymentConfig\",\"codedeploy:ListDeployments\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"iam:PassRole\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:iam::386986622779:role/bluegreen-test2-ecs-execution-role\"]}]}"
+              }
+            ],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "bluegreen-test2-github-oidc-role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {
+              "Name": "bluegreen-test2-github-oidc-role"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-github-oidc-role",
+              "Project": "bluegreen-test2"
+            },
+            "unique_id": "AROAVUGRTH45ZUXF5TT4C"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_openid_connect_provider.github"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "github_oidc_policy",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "bluegreen-test2-github-oidc-role:bluegreen-test2-github-oidc-policy",
+            "name": "bluegreen-test2-github-oidc-policy",
+            "name_prefix": "",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"ecr:GetAuthorizationToken\",\"ecr:BatchGetImage\",\"ecr:GetDownloadUrlForLayer\",\"ecr:PutImage\",\"ecr:InitiateLayerUpload\",\"ecr:UploadLayerPart\",\"ecr:CompleteLayerUpload\",\"ecr:DescribeRepositories\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"ecs:DescribeClusters\",\"ecs:DescribeServices\",\"ecs:DescribeTaskDefinition\",\"ecs:DescribeTasks\",\"ecs:ListTasks\",\"ecs:UpdateService\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"codedeploy:CreateDeployment\",\"codedeploy:GetDeployment\",\"codedeploy:GetDeploymentConfig\",\"codedeploy:ListDeployments\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"iam:PassRole\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:iam::386986622779:role/bluegreen-test2-ecs-execution-role\"]}]}",
+            "role": "bluegreen-test2-github-oidc-role"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_openid_connect_provider.github",
+            "aws_iam_role.ecs_execution",
+            "aws_iam_role.github_oidc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "codedeploy",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "bluegreen-test2-codedeploy-role-20261224183711877100000002",
+            "policy_arn": "arn:aws:iam::aws:policy/AWSCodeDeployRoleForECS",
+            "role": "bluegreen-test2-codedeploy-role"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.codedeploy"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "ecs_execution",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "bluegreen-test2-ecs-execution-role-20261224183711781500000001",
+            "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+            "role": "bluegreen-test2-ecs-execution-role"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.ecs_execution"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-2:386986622779:internet-gateway/igw-0ccd6bc2bbfc32e60",
+            "id": "igw-0ccd6bc2bbfc32e60",
+            "owner_id": "386986622779",
+            "tags": {
+              "Name": "bluegreen-test2-igw"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-igw",
+              "Project": "bluegreen-test2"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a16ad6235a3cf21b"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "access_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:loadbalancer/app/bluegreen-test2-alb/c971c9c790fd38af",
+            "arn_suffix": "app/bluegreen-test2-alb/c971c9c790fd38af",
+            "client_keep_alive": 3600,
+            "connection_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "customer_owned_ipv4_pool": "",
+            "desync_mitigation_mode": "defensive",
+            "dns_name": "bluegreen-test2-alb-420438552.us-east-2.elb.amazonaws.com",
+            "dns_record_client_routing_policy": null,
+            "drop_invalid_header_fields": false,
+            "enable_cross_zone_load_balancing": true,
+            "enable_deletion_protection": false,
+            "enable_http2": true,
+            "enable_tls_version_and_cipher_suite_headers": false,
+            "enable_waf_fail_open": false,
+            "enable_xff_client_port": false,
+            "enable_zonal_shift": false,
+            "enforce_security_group_inbound_rules_on_private_link_traffic": "",
+            "id": "arn:aws:elasticloadbalancing:us-east-2:386986622779:loadbalancer/app/bluegreen-test2-alb/c971c9c790fd38af",
+            "idle_timeout": 60,
+            "internal": false,
+            "ip_address_type": "ipv4",
+            "ipam_pools": [],
+            "load_balancer_type": "application",
+            "minimum_load_balancer_capacity": [],
+            "name": "bluegreen-test2-alb",
+            "name_prefix": "",
+            "preserve_host_header": false,
+            "security_groups": [
+              "sg-0e6aa61f024660ccb"
+            ],
+            "subnet_mapping": [
+              {
+                "allocation_id": "",
+                "ipv6_address": "",
+                "outpost_id": "",
+                "private_ipv4_address": "",
+                "subnet_id": "subnet-0a007306d12e1f80e"
+              },
+              {
+                "allocation_id": "",
+                "ipv6_address": "",
+                "outpost_id": "",
+                "private_ipv4_address": "",
+                "subnet_id": "subnet-0ba7825aa74f2e34d"
+              }
+            ],
+            "subnets": [
+              "subnet-0a007306d12e1f80e",
+              "subnet-0ba7825aa74f2e34d"
+            ],
+            "tags": {
+              "Name": "bluegreen-test2-alb"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-alb",
+              "Project": "bluegreen-test2"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a16ad6235a3cf21b",
+            "xff_header_processing_mode": "append",
+            "zone_id": "Z3AADJGX6KTTL2"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6NjAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "prod",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "alpn_policy": null,
+            "arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:listener/app/bluegreen-test2-alb/c971c9c790fd38af/db5e23115eceff25",
+            "certificate_arn": null,
+            "default_action": [
+              {
+                "authenticate_cognito": [],
+                "authenticate_oidc": [],
+                "fixed_response": [],
+                "forward": [],
+                "order": 1,
+                "redirect": [],
+                "target_group_arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:targetgroup/bluegreen-test2-blue/28c6d567babf26f1",
+                "type": "forward"
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:us-east-2:386986622779:listener/app/bluegreen-test2-alb/c971c9c790fd38af/db5e23115eceff25",
+            "load_balancer_arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:loadbalancer/app/bluegreen-test2-alb/c971c9c790fd38af",
+            "mutual_authentication": [],
+            "port": 80,
+            "protocol": "HTTP",
+            "routing_http_request_x_amzn_mtls_clientcert_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_issuer_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_leaf_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_subject_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_validity_header_name": null,
+            "routing_http_request_x_amzn_tls_cipher_suite_header_name": null,
+            "routing_http_request_x_amzn_tls_version_header_name": null,
+            "routing_http_response_access_control_allow_credentials_header_value": "",
+            "routing_http_response_access_control_allow_headers_header_value": "",
+            "routing_http_response_access_control_allow_methods_header_value": "",
+            "routing_http_response_access_control_allow_origin_header_value": "",
+            "routing_http_response_access_control_expose_headers_header_value": "",
+            "routing_http_response_access_control_max_age_header_value": "",
+            "routing_http_response_content_security_policy_header_value": "",
+            "routing_http_response_server_enabled": true,
+            "routing_http_response_strict_transport_security_header_value": "",
+            "routing_http_response_x_content_type_options_header_value": "",
+            "routing_http_response_x_frame_options_header_value": "",
+            "ssl_policy": "",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "tcp_idle_timeout_seconds": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsInVwZGF0ZSI6MzAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "aws_lb.main",
+            "aws_lb_target_group.blue",
+            "aws_lb_target_group.green",
+            "aws_security_group.alb",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "test",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "alpn_policy": null,
+            "arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:listener/app/bluegreen-test2-alb/c971c9c790fd38af/aebd445d6ebd3534",
+            "certificate_arn": null,
+            "default_action": [
+              {
+                "authenticate_cognito": [],
+                "authenticate_oidc": [],
+                "fixed_response": [],
+                "forward": [],
+                "order": 1,
+                "redirect": [],
+                "target_group_arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:targetgroup/bluegreen-test2-green/f74d874581dc9067",
+                "type": "forward"
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:us-east-2:386986622779:listener/app/bluegreen-test2-alb/c971c9c790fd38af/aebd445d6ebd3534",
+            "load_balancer_arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:loadbalancer/app/bluegreen-test2-alb/c971c9c790fd38af",
+            "mutual_authentication": [],
+            "port": 9000,
+            "protocol": "HTTP",
+            "routing_http_request_x_amzn_mtls_clientcert_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_issuer_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_leaf_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_subject_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_validity_header_name": null,
+            "routing_http_request_x_amzn_tls_cipher_suite_header_name": null,
+            "routing_http_request_x_amzn_tls_version_header_name": null,
+            "routing_http_response_access_control_allow_credentials_header_value": "",
+            "routing_http_response_access_control_allow_headers_header_value": "",
+            "routing_http_response_access_control_allow_methods_header_value": "",
+            "routing_http_response_access_control_allow_origin_header_value": "",
+            "routing_http_response_access_control_expose_headers_header_value": "",
+            "routing_http_response_access_control_max_age_header_value": "",
+            "routing_http_response_content_security_policy_header_value": "",
+            "routing_http_response_server_enabled": true,
+            "routing_http_response_strict_transport_security_header_value": "",
+            "routing_http_response_x_content_type_options_header_value": "",
+            "routing_http_response_x_frame_options_header_value": "",
+            "ssl_policy": "",
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "tcp_idle_timeout_seconds": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsInVwZGF0ZSI6MzAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "aws_lb.main",
+            "aws_lb_target_group.blue",
+            "aws_lb_target_group.green",
+            "aws_security_group.alb",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "blue",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:targetgroup/bluegreen-test2-blue/28c6d567babf26f1",
+            "arn_suffix": "targetgroup/bluegreen-test2-blue/28c6d567babf26f1",
+            "connection_termination": null,
+            "deregistration_delay": "10",
+            "health_check": [
+              {
+                "enabled": true,
+                "healthy_threshold": 2,
+                "interval": 15,
+                "matcher": "200",
+                "path": "/health",
+                "port": "traffic-port",
+                "protocol": "HTTP",
+                "timeout": 5,
+                "unhealthy_threshold": 3
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:us-east-2:386986622779:targetgroup/bluegreen-test2-blue/28c6d567babf26f1",
+            "ip_address_type": "ipv4",
+            "lambda_multi_value_headers_enabled": false,
+            "load_balancer_arns": [
+              "arn:aws:elasticloadbalancing:us-east-2:386986622779:loadbalancer/app/bluegreen-test2-alb/c971c9c790fd38af"
+            ],
+            "load_balancing_algorithm_type": "round_robin",
+            "load_balancing_anomaly_mitigation": "off",
+            "load_balancing_cross_zone_enabled": "use_load_balancer_configuration",
+            "name": "bluegreen-test2-blue",
+            "name_prefix": "",
+            "port": 8000,
+            "preserve_client_ip": null,
+            "protocol": "HTTP",
+            "protocol_version": "HTTP1",
+            "proxy_protocol_v2": false,
+            "slow_start": 0,
+            "stickiness": [
+              {
+                "cookie_duration": 86400,
+                "cookie_name": "",
+                "enabled": false,
+                "type": "lb_cookie"
+              }
+            ],
+            "tags": {
+              "Name": "bluegreen-test2-blue"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-blue",
+              "Project": "bluegreen-test2"
+            },
+            "target_failover": [
+              {
+                "on_deregistration": null,
+                "on_unhealthy": null
+              }
+            ],
+            "target_group_health": [
+              {
+                "dns_failover": [
+                  {
+                    "minimum_healthy_targets_count": "1",
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ],
+                "unhealthy_state_routing": [
+                  {
+                    "minimum_healthy_targets_count": 1,
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ]
+              }
+            ],
+            "target_health_state": [
+              {
+                "enable_unhealthy_connection_termination": null,
+                "unhealthy_draining_interval": null
+              }
+            ],
+            "target_type": "ip",
+            "vpc_id": "vpc-0a16ad6235a3cf21b"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "green",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:elasticloadbalancing:us-east-2:386986622779:targetgroup/bluegreen-test2-green/f74d874581dc9067",
+            "arn_suffix": "targetgroup/bluegreen-test2-green/f74d874581dc9067",
+            "connection_termination": null,
+            "deregistration_delay": "10",
+            "health_check": [
+              {
+                "enabled": true,
+                "healthy_threshold": 2,
+                "interval": 15,
+                "matcher": "200",
+                "path": "/health",
+                "port": "traffic-port",
+                "protocol": "HTTP",
+                "timeout": 5,
+                "unhealthy_threshold": 3
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:us-east-2:386986622779:targetgroup/bluegreen-test2-green/f74d874581dc9067",
+            "ip_address_type": "ipv4",
+            "lambda_multi_value_headers_enabled": false,
+            "load_balancer_arns": [
+              "arn:aws:elasticloadbalancing:us-east-2:386986622779:loadbalancer/app/bluegreen-test2-alb/c971c9c790fd38af"
+            ],
+            "load_balancing_algorithm_type": "round_robin",
+            "load_balancing_anomaly_mitigation": "off",
+            "load_balancing_cross_zone_enabled": "use_load_balancer_configuration",
+            "name": "bluegreen-test2-green",
+            "name_prefix": "",
+            "port": 8000,
+            "preserve_client_ip": null,
+            "protocol": "HTTP",
+            "protocol_version": "HTTP1",
+            "proxy_protocol_v2": false,
+            "slow_start": 0,
+            "stickiness": [
+              {
+                "cookie_duration": 86400,
+                "cookie_name": "",
+                "enabled": false,
+                "type": "lb_cookie"
+              }
+            ],
+            "tags": {
+              "Name": "bluegreen-test2-green"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-green",
+              "Project": "bluegreen-test2"
+            },
+            "target_failover": [
+              {
+                "on_deregistration": null,
+                "on_unhealthy": null
+              }
+            ],
+            "target_group_health": [
+              {
+                "dns_failover": [
+                  {
+                    "minimum_healthy_targets_count": "1",
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ],
+                "unhealthy_state_routing": [
+                  {
+                    "minimum_healthy_targets_count": 1,
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ]
+              }
+            ],
+            "target_health_state": [
+              {
+                "enable_unhealthy_connection_termination": null,
+                "unhealthy_draining_interval": null
+              }
+            ],
+            "target_type": "ip",
+            "vpc_id": "vpc-0a16ad6235a3cf21b"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-2:386986622779:route-table/rtb-00102de9d72d5520b",
+            "id": "rtb-00102de9d72d5520b",
+            "owner_id": "386986622779",
+            "propagating_vgws": [],
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-0ccd6bc2bbfc32e60",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "bluegreen-test2-public-rt"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-public-rt",
+              "Project": "bluegreen-test2"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a16ad6235a3cf21b"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.main",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0d131420215a0576e",
+            "route_table_id": "rtb-00102de9d72d5520b",
+            "subnet_id": "subnet-0ba7825aa74f2e34d",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.main",
+            "aws_route_table.public",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0a13b83cbbd38da6c",
+            "route_table_id": "rtb-00102de9d72d5520b",
+            "subnet_id": "subnet-0a007306d12e1f80e",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.main",
+            "aws_route_table.public",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "alb",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-2:386986622779:security-group/sg-0e6aa61f024660ccb",
+            "description": "Public traffic into the load balancer",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-0e6aa61f024660ccb",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "Green test traffic - look at the new version before it goes live",
+                "from_port": 9000,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 9000
+              },
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "Production traffic",
+                "from_port": 80,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 80
+              }
+            ],
+            "name": "bluegreen-test2-alb-sg",
+            "name_prefix": "",
+            "owner_id": "386986622779",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "bluegreen-test2-alb-sg"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-alb-sg",
+              "Project": "bluegreen-test2"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a16ad6235a3cf21b"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "ecs",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-2:386986622779:security-group/sg-0cc1faf7741aad535",
+            "description": "Only the load balancer can talk to the containers",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-0cc1faf7741aad535",
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "description": "From the ALB only",
+                "from_port": 8000,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-0e6aa61f024660ccb"
+                ],
+                "self": false,
+                "to_port": 8000
+              }
+            ],
+            "name": "bluegreen-test2-ecs-sg",
+            "name_prefix": "",
+            "owner_id": "386986622779",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "bluegreen-test2-ecs-sg"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-ecs-sg",
+              "Project": "bluegreen-test2"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a16ad6235a3cf21b"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_sns_topic",
+      "name": "alerts",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "application_failure_feedback_role_arn": "",
+            "application_success_feedback_role_arn": "",
+            "application_success_feedback_sample_rate": 0,
+            "archive_policy": "",
+            "arn": "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts",
+            "beginning_archive_time": "",
+            "content_based_deduplication": false,
+            "delivery_policy": "",
+            "display_name": "",
+            "fifo_throughput_scope": "",
+            "fifo_topic": false,
+            "firehose_failure_feedback_role_arn": "",
+            "firehose_success_feedback_role_arn": "",
+            "firehose_success_feedback_sample_rate": 0,
+            "http_failure_feedback_role_arn": "",
+            "http_success_feedback_role_arn": "",
+            "http_success_feedback_sample_rate": 0,
+            "id": "arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts",
+            "kms_master_key_id": "",
+            "lambda_failure_feedback_role_arn": "",
+            "lambda_success_feedback_role_arn": "",
+            "lambda_success_feedback_sample_rate": 0,
+            "name": "bluegreen-test2-alerts",
+            "name_prefix": "",
+            "owner": "386986622779",
+            "policy": "{\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Action\":[\"SNS:GetTopicAttributes\",\"SNS:SetTopicAttributes\",\"SNS:AddPermission\",\"SNS:RemovePermission\",\"SNS:DeleteTopic\",\"SNS:Subscribe\",\"SNS:ListSubscriptionsByTopic\",\"SNS:Publish\"],\"Condition\":{\"StringEquals\":{\"AWS:SourceOwner\":\"386986622779\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Resource\":\"arn:aws:sns:us-east-2:386986622779:bluegreen-test2-alerts\",\"Sid\":\"__default_statement_ID\"}],\"Version\":\"2008-10-17\"}",
+            "signature_version": 0,
+            "sqs_failure_feedback_role_arn": "",
+            "sqs_success_feedback_role_arn": "",
+            "sqs_success_feedback_sample_rate": 0,
+            "tags": {},
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Project": "bluegreen-test2"
+            },
+            "tracing_config": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-2:386986622779:subnet/subnet-0ba7825aa74f2e34d",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "us-east-2a",
+            "availability_zone_id": "use2-az1",
+            "cidr_block": "10.0.1.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0ba7825aa74f2e34d",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "outpost_arn": "",
+            "owner_id": "386986622779",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "tags": {
+              "Name": "bluegreen-test2-public-1"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-public-1",
+              "Project": "bluegreen-test2"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a16ad6235a3cf21b"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-2:386986622779:subnet/subnet-0a007306d12e1f80e",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "us-east-2b",
+            "availability_zone_id": "use2-az2",
+            "cidr_block": "10.0.2.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0a007306d12e1f80e",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "outpost_arn": "",
+            "owner_id": "386986622779",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "tags": {
+              "Name": "bluegreen-test2-public-2"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-public-2",
+              "Project": "bluegreen-test2"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a16ad6235a3cf21b"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-2:386986622779:vpc/vpc-0a16ad6235a3cf21b",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.0.0.0/16",
+            "default_network_acl_id": "acl-0bb3adccdf6a90884",
+            "default_route_table_id": "rtb-0f07834e89c84c2cc",
+            "default_security_group_id": "sg-06a81bc89c812ada7",
+            "dhcp_options_id": "dopt-031b4adabcdd60bff",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-0a16ad6235a3cf21b",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-0f07834e89c84c2cc",
+            "owner_id": "386986622779",
+            "tags": {
+              "Name": "bluegreen-test2-vpc"
+            },
+            "tags_all": {
+              "ManagedBy": "Terraform",
+              "Name": "bluegreen-test2-vpc",
+              "Project": "bluegreen-test2"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    }
+  ],
+  "check_results": [
+    {
+      "object_kind": "var",
+      "config_addr": "var.github_repo",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "var.github_repo",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "var.project_name",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "var.project_name",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "var.app_color",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "var.app_color",
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}
+

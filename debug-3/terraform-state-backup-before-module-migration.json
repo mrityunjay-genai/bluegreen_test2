@@ -1,0 +1,39 @@
+{
+  "version": 4,
+  "terraform_version": "1.15.8",
+  "serial": 1379,
+  "lineage": "7736b706-5654-0ce2-1f1e-b36afe3a3b87",
+  "outputs": {},
+  "resources": [],
+  "check_results": [
+    {
+      "object_kind": "var",
+      "config_addr": "var.github_repo",
+      "status": "unknown",
+      "objects": [
+        {
+          "object_addr": "var.github_repo",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "var.project_name",
+      "status": "unknown",
+      "objects": [
+        {
+          "object_addr": "var.project_name",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "var.app_color",
+      "status": "unknown",
+      "objects": null
+    }
+  ]
+}
+
